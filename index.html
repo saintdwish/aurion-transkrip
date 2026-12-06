@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#050b18">
+<meta name="robots" content="noindex">
 <title>Aurion Transkrip</title>
 <style>
 :root{--blue:#087bff;--cyan:#27c8ff;--ink:#eef6ff;--muted:#9fb3ce;--line:rgba(56,166,255,.32)}
@@ -97,6 +98,47 @@ url("bg.png") center/cover fixed,
 .formats{display:flex;justify-content:center;flex-wrap:wrap;gap:9px;margin-top:23px}
 .formats span{color:#9eb7d7;border:1px solid rgba(91,153,218,.22);border-radius:999px;padding:6px 11px;font-size:10px;background:rgba(4,17,37,.5)}
 .footnote{text-align:center;color:#7189a9;font-size:11px;margin:20px 0 0}
+
+/* Progress + Result */
+.progress{margin:22px auto 0;width:min(460px,100%);text-align:left}
+.progress .bar{height:8px;border-radius:99px;background:rgba(80,140,210,.2);overflow:hidden}
+.progress .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#05aaff,#0754ed);transition:width .4s}
+.progress p{margin:8px 0 0;font-size:12px;color:#9db2ce}
+.error-msg{color:#ff8c8c;font-size:13px;margin-top:14px}
+.result-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:22px}
+.result-bar h2{margin:0;font-size:20px;overflow-wrap:anywhere}
+.result-btns{display:flex;gap:10px;flex-wrap:wrap}
+.result-btns .btn{padding:10px 18px;font-size:13px}
+.btn.ghost{background:rgba(9,23,46,.7);border-color:rgba(159,194,235,.35)}
+.rows{display:grid;gap:14px}
+.row{display:grid;grid-template-columns:minmax(0,340px) 1fr;gap:16px;padding:14px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(145deg,rgba(13,32,61,.84),rgba(5,14,29,.72))}
+.row img{width:100%;border-radius:9px;display:block;background:#06101f}
+.row .t{font-size:11px;color:#68d5ff;font-weight:700;margin-bottom:6px}
+.row textarea{width:100%;min-height:96px;resize:vertical;border:1px solid rgba(91,153,218,.28);border-radius:9px;background:rgba(4,17,37,.6);color:var(--ink);padding:10px;font:inherit;font-size:14px;line-height:1.6}
+.savestate{font-size:12px;color:#7189a9}
+.terms{width:min(460px,100%);margin:18px auto 0;text-align:left}
+.terms label{display:block;font-size:12px;color:#9db2ce;margin-bottom:6px}
+.terms textarea,.tools input:not([type=checkbox]){width:100%;border:1px solid rgba(91,153,218,.28);border-radius:9px;background:rgba(4,17,37,.6);color:var(--ink);padding:10px;font:inherit;font-size:13px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 18px;padding:12px;border:1px solid var(--line);border-radius:12px;background:rgba(8,24,48,.6)}
+.tools input:not([type=checkbox]){width:170px;padding:8px 10px}
+.tools .btn{padding:8px 16px;font-size:12px}
+.tools label{font-size:12px;color:#c0cee2;display:flex;align-items:center;gap:6px;cursor:pointer}
+.doubt-info{font-size:12px;color:#ffb85c}
+.row.doubt{border-color:rgba(255,170,60,.75)}
+.row .warn{color:#ffb85c;margin-left:8px}
+.rows.hide-dup .row.dup{grid-template-columns:1fr}
+.rows.hide-dup .row.dup img{display:none}
+#history{margin-top:34px}
+.hrow{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(145deg,rgba(13,32,61,.84),rgba(5,14,29,.72))}
+.hrow .info{min-width:0;flex:1 1 220px}
+.hrow .name{font-weight:700;font-size:14px;overflow-wrap:anywhere}
+.hrow .meta{font-size:12px;color:#9db2ce;margin-top:4px}
+.hrow .meta.err{color:#ff8c8c}
+.hrow .bar{height:6px;border-radius:99px;background:rgba(80,140,210,.2);overflow:hidden;margin-top:8px}
+.hrow .bar i{display:block;height:100%;background:linear-gradient(90deg,#05aaff,#0754ed)}
+.hrow .btns{display:flex;gap:8px}
+.hrow .btn{padding:8px 16px;font-size:12px}
+@media(max-width:700px){.row{grid-template-columns:1fr}}
 @media(max-width:850px){.links{gap:14px}.hero-grid{grid-template-columns:1fr;gap:20px;text-align:center}.visual{min-height:290px;order:1}.hero-copy{order:2}.lead{margin-inline:auto}.hero-actions{justify-content:center}.features{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:600px){.container{width:min(100% - 30px,1160px)}header{height:70px}.brand img{width:38px;height:38px}.brand-name{font-size:14px}.brand-sub{font-size:9px}.links{display:none}.nav>.btn{padding:10px 14px;font-size:11px}.back-btn{padding:9px 12px;font-size:11px;white-space:nowrap}.hero{padding:38px 0 30px}.visual{min-height:250px}.visual:before{width:235px;height:235px}.main-logo{width:min(225px,76%)}h1{font-size:clamp(42px,12vw,58px);letter-spacing:-2px}.lead{font-size:14px}.features{grid-template-columns:1fr 1fr;gap:11px;padding-bottom:48px}.feature{padding:20px 12px;min-height:165px}.feature h3{font-size:13px}.feature p{font-size:11px}.sponsor-logos{gap:12px}.sponsor-logos img{width:82%;height:65px}.upload-main{padding:42px 0 60px}.upload-card{padding:32px 16px 25px;border-radius:17px}.upload-card h3{font-size:18px}.hint{font-size:12px;line-height:1.6}.upload-icon{width:64px;height:64px;border-radius:17px}}
 </style>
@@ -176,6 +218,10 @@ url("bg.png") center/cover fixed,
       <h3>Drag &amp; Drop Your Video Here</h3>
       <p class="hint">Supports MP4, MOV, AVI, and more (Max 500MB)</p>
       <p class="file-name" id="fileName" aria-live="polite">Belum ada file yang dipilih</p>
+      <div class="terms">
+        <label for="terms">Istilah penting (opsional, bantu Whisper mengeja dengan benar)</label>
+        <textarea id="terms" rows="2" maxlength="500" placeholder="Contoh: kehamilan ektopik, abortus imminens, misoprostol"></textarea>
+      </div>
       <div class="actions">
         <label class="file-label">
           <input id="videoInput" type="file" accept="video/*">
@@ -183,9 +229,39 @@ url("bg.png") center/cover fixed,
         </label>
         <button class="process-btn" id="processBtn" type="button" disabled>▷ &nbsp; Process Video</button>
       </div>
+      <div class="progress" id="progress" hidden>
+        <div class="bar"><i id="progressBar"></i></div>
+        <p id="progressText"></p>
+      </div>
+      <p class="error-msg" id="errorMsg" hidden></p>
       <div class="formats"><span>MP4</span><span>MOV</span><span>AVI</span><span>MAX 500 MB</span></div>
     </section>
-    <p class="footnote">Pilih video maksimal 500 MB. Hubungkan tombol Process Video ke backend/API transkripsi untuk memproses video.</p>
+    <p class="footnote">Video diproses di server Aurion. Hasil berupa teks per kalimat dengan screenshot, bisa diedit lalu diekspor ke PDF atau Word.</p>
+
+    <section id="history" hidden>
+      <div class="result-bar"><h2>Riwayat</h2><span class="savestate" id="histNote"></span></div>
+      <div class="rows" id="histRows"></div>
+    </section>
+
+    <section id="result" hidden>
+      <div class="result-bar">
+        <h2 id="resultTitle">Hasil Transkrip</h2>
+        <div class="result-btns">
+          <span class="savestate" id="saveState"></span>
+          <button class="btn ghost" type="button" id="newBtn">← Riwayat</button>
+          <button class="btn" type="button" data-export="docx">Export Word</button>
+          <button class="btn" type="button" data-export="pdf">Export PDF</button>
+        </div>
+      </div>
+      <div class="tools">
+        <input id="findBox" placeholder="Kata yang salah" aria-label="Kata yang salah">
+        <input id="replBox" placeholder="Ganti dengan" aria-label="Ganti dengan">
+        <button class="btn ghost" type="button" id="replBtn">Ganti semua</button>
+        <label><input type="checkbox" id="dedupeChk"> Sembunyikan gambar duplikat</label>
+        <span class="doubt-info" id="doubtInfo"></span>
+      </div>
+      <div class="rows" id="rows"></div>
+    </section>
   </main>
   <footer>© <span class="year"></span> Aurion Transkrip. All rights reserved.</footer>
 </div>
@@ -256,9 +332,249 @@ dropArea.addEventListener('drop', e => {
     setFile(file);
   }
 });
-processBtn.addEventListener('click', () => {
-  alert('Video sudah dipilih. Sambungkan tombol ini ke API/backend transkripsi untuk memproses video.');
+/* ---------- Integrasi backend ---------- */
+// Alamat backend di VPS (Tailscale Funnel). Ubah di sini kalau nama perangkat/tailnet berbeda.
+const API_BASE = 'https://aurion-transkrip.tail0db780.ts.net';
+const $ = id => document.getElementById(id);
+let TOKEN = '';
+try { TOKEN = localStorage.getItem('aurion_token') || ''; } catch (e) {}
+let currentJob = null, saveTimer = null, histTimer = null;
+const pending = {};
+
+async function api(path, opts = {}) {
+  let res;
+  try { res = await fetch(API_BASE + '/api' + path, {...opts, headers: {...(opts.headers || {}), 'X-Token': TOKEN}}); }
+  catch (e) { throw new Error('Tidak bisa terhubung ke server. Pastikan VPS menyala dan Funnel aktif.'); }
+  if (res.status === 401) { TOKEN = ''; try { localStorage.removeItem('aurion_token'); } catch (e) {} throw new Error('Password salah'); }
+  if (!res.ok) { let m = 'Terjadi kesalahan'; try { m = (await res.json()).detail || m; } catch {} throw new Error(m); }
+  return res.json();
+}
+
+async function ensureLogin() {
+  while (true) {
+    if (!TOKEN) {
+      const p = prompt('Masukkan password Aurion Transkrip:');
+      if (!p) throw new Error('Password diperlukan');
+      TOKEN = p;
+    }
+    try { await api('/login', {method: 'POST'}); try { localStorage.setItem('aurion_token', TOKEN); } catch (e) {} return; }
+    catch (e) { if (e.message !== 'Password salah') throw e; alert('Password salah, coba lagi.'); }
+  }
+}
+
+function showError(msg) { $('errorMsg').textContent = msg; $('errorMsg').hidden = !msg; }
+function setProgress(pct, text) {
+  $('progress').hidden = false;
+  $('progressBar').style.width = pct + '%';
+  $('progressText').textContent = text;
+}
+
+function uploadFile(file, terms) {
+  return new Promise((resolve, reject) => {
+    const xhr = new XMLHttpRequest();
+    const fd = new FormData();
+    fd.append('file', file);
+    fd.append('terms', terms);
+    xhr.open('POST', API_BASE + '/api/jobs');
+    xhr.setRequestHeader('X-Token', TOKEN);
+    xhr.upload.onprogress = e => { if (e.lengthComputable) { const p = Math.round(e.loaded / e.total * 100); setProgress(p, 'Mengunggah… ' + p + '%'); } };
+    xhr.onload = () => {
+      if (xhr.status === 200) return resolve(JSON.parse(xhr.responseText).id);
+      let m = 'Gagal mengunggah'; try { m = JSON.parse(xhr.responseText).detail || m; } catch {}
+      reject(new Error(m));
+    };
+    xhr.onerror = () => reject(new Error('Koneksi terputus saat mengunggah. Coba lagi, sebaiknya lewat Wi-Fi.'));
+    xhr.send(fd);
+  });
+}
+
+/* ---------- Riwayat ---------- */
+function fmtDate(ts) {
+  return new Date(ts * 1000).toLocaleString('id-ID', {day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'});
+}
+
+async function loadHistory() {
+  clearTimeout(histTimer);
+  if (!TOKEN || uploadView.hidden || !$('result').hidden) return;
+  let items;
+  try { items = await api('/jobs'); } catch (e) { return; }
+  const box = $('histRows');
+  box.innerHTML = '';
+  $('history').hidden = items.length === 0;
+  let anyActive = false;
+  items.forEach(j => {
+    const active = j.status === 'queued' || j.status === 'processing';
+    if (active) anyActive = true;
+    const row = document.createElement('div');
+    row.className = 'hrow';
+    const info = document.createElement('div');
+    info.className = 'info';
+    const name = document.createElement('div');
+    name.className = 'name';
+    name.textContent = j.filename || 'Video';
+    const meta = document.createElement('div');
+    meta.className = 'meta';
+    let status;
+    if (j.status === 'done') status = 'Selesai · ' + j.count + ' kalimat';
+    else if (j.status === 'error') { status = 'Gagal: ' + (j.error || 'tidak diketahui'); meta.classList.add('err'); }
+    else if (j.status === 'queued') status = j.ahead > 0 ? 'Antre, ' + j.ahead + ' video di depan' : 'Menunggu giliran';
+    else status = j.stage + '… ' + j.progress + '%';
+    meta.textContent = fmtDate(j.created) + ' · ' + status;
+    info.append(name, meta);
+    if (j.status === 'processing') {
+      const bar = document.createElement('div'); bar.className = 'bar';
+      const fill = document.createElement('i'); fill.style.width = j.progress + '%';
+      bar.appendChild(fill); info.appendChild(bar);
+    }
+    const btns = document.createElement('div');
+    btns.className = 'btns';
+    if (j.status === 'done') {
+      const open = document.createElement('button');
+      open.type = 'button'; open.className = 'btn'; open.textContent = 'Buka';
+      open.addEventListener('click', () => openJob(j.id));
+      btns.appendChild(open);
+    }
+    if (j.status !== 'processing') {
+      const del = document.createElement('button');
+      del.type = 'button'; del.className = 'btn ghost'; del.textContent = 'Hapus';
+      del.addEventListener('click', async () => {
+        if (!confirm('Hapus "' + (j.filename || 'video') + '" beserta hasilnya?')) return;
+        try { await api('/jobs/' + j.id, {method: 'DELETE'}); } catch (e) { alert(e.message); }
+        loadHistory();
+      });
+      btns.appendChild(del);
+    }
+    row.append(info, btns);
+    box.appendChild(row);
+  });
+  if (anyActive) histTimer = setTimeout(loadHistory, 3000);
+}
+
+async function enterUpload() {
+  showError('');
+  try { await ensureLogin(); } catch (e) { showError(e.message); return; }
+  loadHistory();
+}
+
+async function openJob(id) {
+  try { renderResult(await api('/jobs/' + id)); }
+  catch (e) { alert(e.message); }
+}
+
+/* ---------- Hasil ---------- */
+function applyDedupe() {
+  $('rows').classList.toggle('hide-dup', $('dedupeChk').checked);
+  try { localStorage.setItem('aurion_dedupe', $('dedupeChk').checked ? '1' : '0'); } catch (e) {}
+}
+
+function renderResult(job) {
+  currentJob = job;
+  clearTimeout(histTimer);
+  $('resultTitle').textContent = 'Hasil: ' + (job.filename || 'Transkrip');
+  $('saveState').textContent = '';
+  const rows = $('rows');
+  rows.innerHTML = '';
+  let doubts = 0;
+  job.segments.forEach(s => {
+    const row = document.createElement('div');
+    row.className = 'row' + (s.dup ? ' dup' : '') + (s.doubt ? ' doubt' : '');
+    if (s.doubt) doubts++;
+    const img = document.createElement('img');
+    img.loading = 'lazy';
+    img.src = API_BASE + '/api/jobs/' + job.id + '/frame/' + s.image + '?token=' + encodeURIComponent(TOKEN);
+    img.alt = 'Screenshot ' + s.time;
+    const right = document.createElement('div');
+    const t = document.createElement('div');
+    t.className = 't';
+    t.textContent = s.time;
+    if (s.doubt) { const w = document.createElement('span'); w.className = 'warn'; w.textContent = '⚠ perlu dicek'; t.appendChild(w); }
+    const ta = document.createElement('textarea');
+    ta.value = s.text;
+    ta.dataset.id = s.id;
+    ta.addEventListener('input', () => { pending[s.id] = ta.value; $('saveState').textContent = 'Menyimpan…'; clearTimeout(saveTimer); saveTimer = setTimeout(saveEdits, 800); });
+    right.append(t, ta);
+    row.append(img, right);
+    rows.appendChild(row);
+  });
+  $('doubtInfo').textContent = doubts ? '⚠ ' + doubts + ' kalimat perlu dicek' : '';
+  let pref = '0'; try { pref = localStorage.getItem('aurion_dedupe') || '0'; } catch (e) {}
+  $('dedupeChk').checked = pref === '1';
+  applyDedupe();
+  $('result').hidden = false;
+  $('history').hidden = true;
+  $('dropArea').hidden = true;
+  document.querySelector('.footnote').hidden = true;
+  document.querySelector('.intro').hidden = true;
+  window.scrollTo({top: 0, behavior: 'instant'});
+}
+
+function showList() {
+  clearTimeout(saveTimer);
+  currentJob = null;
+  $('result').hidden = true;
+  $('dropArea').hidden = false;
+  document.querySelector('.footnote').hidden = false;
+  document.querySelector('.intro').hidden = false;
+  loadHistory();
+}
+
+async function saveEdits() {
+  const texts = {...pending};
+  for (const k in texts) delete pending[k];
+  if (!Object.keys(texts).length || !currentJob) return;
+  try {
+    await api('/jobs/' + currentJob.id, {method: 'PATCH', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({texts})});
+    $('saveState').textContent = 'Tersimpan ✓';
+  } catch (e) { Object.assign(pending, texts); $('saveState').textContent = 'Gagal menyimpan'; }
+}
+
+/* ---------- Tombol-tombol ---------- */
+processBtn.addEventListener('click', async () => {
+  const file = input.files[0];
+  if (!file) return;
+  processBtn.disabled = true;
+  showError('');
+  try {
+    await ensureLogin();
+    await uploadFile(file, $('terms').value.trim());
+    $('progress').hidden = true;
+    input.value = '';
+    fileName.textContent = '✓ Terunggah. Prosesnya berjalan di server, pantau di Riwayat di bawah. Kamu boleh menutup halaman ini.';
+    loadHistory();
+  } catch (e) {
+    showError(e.message);
+    $('progress').hidden = true;
+    processBtn.disabled = !input.files[0];
+  }
 });
+
+document.querySelectorAll('[data-export]').forEach(b => b.addEventListener('click', async () => {
+  if (!currentJob) return;
+  clearTimeout(saveTimer);
+  await saveEdits();
+  location.href = API_BASE + '/api/jobs/' + currentJob.id + '/export/' + b.dataset.export +
+    '?token=' + encodeURIComponent(TOKEN) + ($('dedupeChk').checked ? '&dedupe=1' : '');
+}));
+
+$('newBtn').addEventListener('click', showList);
+$('dedupeChk').addEventListener('change', applyDedupe);
+
+$('replBtn').addEventListener('click', () => {
+  const f = $('findBox').value;
+  if (!f || !currentJob) return;
+  const re = new RegExp(f.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi');
+  const to = $('replBox').value;
+  let n = 0;
+  document.querySelectorAll('#rows textarea').forEach(ta => {
+    const v = ta.value.replace(re, () => { n++; return to; });
+    if (v !== ta.value) { ta.value = v; pending[ta.dataset.id] = v; }
+  });
+  $('saveState').textContent = n ? n + ' diganti, menyimpan…' : 'Tidak ditemukan';
+  if (n) { clearTimeout(saveTimer); saveTimer = setTimeout(saveEdits, 300); }
+});
+
+document.querySelectorAll('[data-open-upload]').forEach(b => b.addEventListener('click', enterUpload));
+if (location.hash === '#upload') enterUpload();
 </script>
 </body>
 </html>
