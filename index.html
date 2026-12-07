@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#050b18">
 <meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="manifest" href="manifest.json">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Aurion Transkrip">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <title>Aurion Transkrip</title>
 <style>
 :root{--blue:#087bff;--cyan:#27c8ff;--ink:#eef6ff;--muted:#9fb3ce;--line:rgba(56,166,255,.32)}
@@ -141,6 +148,35 @@ url("bg.png") center/cover fixed,
 @media(max-width:700px){.row{grid-template-columns:1fr}}
 @media(max-width:850px){.links{gap:14px}.hero-grid{grid-template-columns:1fr;gap:20px;text-align:center}.visual{min-height:290px;order:1}.hero-copy{order:2}.lead{margin-inline:auto}.hero-actions{justify-content:center}.features{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:600px){.container{width:min(100% - 30px,1160px)}header{height:70px}.brand img{width:38px;height:38px}.brand-name{font-size:14px}.brand-sub{font-size:9px}.links{display:none}.nav>.btn{padding:10px 14px;font-size:11px}.back-btn{padding:9px 12px;font-size:11px;white-space:nowrap}.hero{padding:38px 0 30px}.visual{min-height:250px}.visual:before{width:235px;height:235px}.main-logo{width:min(225px,76%)}h1{font-size:clamp(42px,12vw,58px);letter-spacing:-2px}.lead{font-size:14px}.features{grid-template-columns:1fr 1fr;gap:11px;padding-bottom:48px}.feature{padding:20px 12px;min-height:165px}.feature h3{font-size:13px}.feature p{font-size:11px}.sponsor-logos{gap:12px}.sponsor-logos img{width:82%;height:65px}.upload-main{padding:42px 0 60px}.upload-card{padding:32px 16px 25px;border-radius:17px}.upload-card h3{font-size:18px}.hint{font-size:12px;line-height:1.6}.upload-icon{width:64px;height:64px;border-radius:17px}}
+
+/* Login */
+.hdr-actions{display:flex;gap:8px;flex:none}
+#loginView{background:linear-gradient(180deg,rgba(2,8,20,.55),rgba(2,8,20,.86)),url("bg.png") center/cover fixed,#030916;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;padding:24px 16px;position:relative;overflow:hidden}
+#loginView:before,#loginView:after{content:"";position:absolute;left:50%;top:50%;border:1px solid rgba(120,190,255,.16);border-radius:50%;transform:translate(-50%,-50%);pointer-events:none}
+#loginView:before{width:min(760px,150vw);height:min(760px,150vw)}
+#loginView:after{width:min(1080px,230vw);height:min(1080px,230vw);border-color:rgba(120,190,255,.09)}
+.login-card{position:relative;z-index:1;width:min(400px,100%);padding:34px 28px 24px;border-radius:28px;text-align:center;background:linear-gradient(160deg,rgba(18,46,92,.72),rgba(5,16,36,.84));border:1px solid rgba(110,190,255,.38);box-shadow:0 30px 90px rgba(0,0,0,.5),0 0 60px rgba(0,120,255,.16),inset 0 1px rgba(255,255,255,.12);-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);animation:cardIn .55s cubic-bezier(.2,.8,.2,1) both}
+.login-logo{width:78px;height:78px;margin:0 auto 18px;border-radius:23px;display:grid;place-items:center;background:linear-gradient(145deg,rgba(255,255,255,.14),rgba(255,255,255,.04));border:1px solid rgba(140,205,255,.35);box-shadow:0 14px 34px rgba(0,100,255,.3),inset 0 1px rgba(255,255,255,.25)}
+.login-logo img{width:48px;height:48px;object-fit:contain;filter:drop-shadow(0 0 12px rgba(0,150,255,.5))}
+.login-card h2{margin:0 0 8px;font-size:23px;letter-spacing:-.6px}
+.login-card .sub{margin:0 auto 22px;max-width:290px;color:#a9bdd8;font-size:13px;line-height:1.65}
+.pw-field{display:flex;align-items:center;height:52px;border-radius:14px;border:1px solid rgba(110,170,235,.28);background:rgba(4,17,37,.6);transition:.2s}
+.pw-field:focus-within{border-color:#42caff;box-shadow:0 0 0 3px rgba(40,180,255,.16)}
+.pw-field .lead-ic{flex:none;margin-left:14px;color:#7f9bc0}
+.pw-field input{flex:1;min-width:0;height:100%;border:0;outline:0;background:transparent;color:var(--ink);font:inherit;font-size:16px;padding:0 10px}
+.pw-field input::placeholder{color:#6f87a8}
+.eye{flex:none;width:46px;height:100%;border:0;background:transparent;color:#8fa9cc;cursor:pointer;display:grid;place-items:center;border-radius:0 14px 14px 0}
+.eye:hover{color:#dff3ff}
+.login-err{min-height:22px;margin:10px 0 0;color:#ff8c8c;font-size:13px;line-height:1.5}
+.login-btn{width:100%;height:52px;margin-top:2px;border:1px solid rgba(90,194,255,.65);border-radius:14px;color:#fff;font-weight:750;font-size:15px;cursor:pointer;background:linear-gradient(110deg,#087bff,#1456e9);box-shadow:0 10px 26px rgba(0,95,255,.32);transition:.2s}
+.login-btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 14px 34px rgba(0,126,255,.45)}
+.login-btn:disabled{opacity:.65;cursor:wait}
+.login-back{display:inline-block;margin-top:14px;padding:6px 10px;color:#8fa9cc;font-size:12px;background:none;border:0;cursor:pointer}
+.login-back:hover{color:#68d5ff}
+.shake{animation:shake .4s}
+@keyframes cardIn{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+@media(prefers-reduced-motion:reduce){.login-card,.shake{animation:none}}
 </style>
 </head>
 <body>
@@ -193,6 +229,26 @@ url("bg.png") center/cover fixed,
   <footer>© <span class="year"></span> Aurion Transkrip. All rights reserved.</footer>
 </div>
 
+<!-- PAGE LOGIN -->
+<div id="loginView" class="view" hidden>
+  <form class="login-card" id="loginForm" novalidate>
+    <div class="login-logo"><img src="logo.png" alt="Aurion Transkrip"></div>
+    <h2>Masukkan Password</h2>
+    <p class="sub">Akses pribadi. Masukkan kata sandi untuk mulai mentranskripsi video.</p>
+    <div class="pw-field">
+      <svg class="lead-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+      <input id="pwInput" name="password" type="password" placeholder="Password" autocomplete="current-password" aria-label="Password">
+      <button class="eye" type="button" id="eyeBtn" aria-label="Tampilkan password" aria-pressed="false">
+        <svg id="eyeOn" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+        <svg id="eyeOff" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><path d="M3 3l18 18"/><path d="M10.6 6.1A10.7 10.7 0 0 1 12 6c6.4 0 10 6 10 6a17 17 0 0 1-3.2 3.9M6.6 6.7C3.9 8.4 2 12 2 12s3.6 7 10 7c1.6 0 3-.4 4.3-1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>
+      </button>
+    </div>
+    <p class="login-err" id="loginErr" role="alert" aria-live="polite"></p>
+    <button class="login-btn" id="loginBtn" type="submit">Masuk</button>
+    <button class="login-back" type="button" data-back-home>← Kembali ke Home</button>
+  </form>
+</div>
+
 <!-- PAGE 2: VIDEO UPLOAD PAGE -->
 <div id="uploadView" class="view" hidden>
   <header>
@@ -204,7 +260,10 @@ url("bg.png") center/cover fixed,
           <div class="brand-sub">Video to Text Generator</div>
         </div>
       </a>
-      <button class="back-btn" type="button" data-back-home>← Kembali ke Home</button>
+      <div class="hdr-actions">
+        <button class="back-btn" type="button" data-back-home>← Home</button>
+        <button class="back-btn" type="button" id="logoutBtn">Keluar</button>
+      </div>
     </div>
   </header>
   <main class="container upload-main">
@@ -268,28 +327,31 @@ url("bg.png") center/cover fixed,
 
 <script>
 const homeView = document.getElementById('homeView');
+const loginView = document.getElementById('loginView');
 const uploadView = document.getElementById('uploadView');
+let view = 'home';
 
-function showUpload() {
-  homeView.hidden = true;
-  uploadView.hidden = false;
-  window.scrollTo({top: 0, behavior: 'instant'});
-  history.pushState({page: 'upload'}, '', '#upload');
-}
-function showHome(updateHistory = true) {
-  uploadView.hidden = true;
-  homeView.hidden = false;
-  if (updateHistory && location.hash === '#upload') history.pushState({page: 'home'}, '', location.pathname + location.search);
+function setView(name) {
+  view = name;
+  homeView.hidden = name !== 'home';
+  loginView.hidden = name !== 'login';
+  uploadView.hidden = name !== 'upload';
   window.scrollTo({top: 0, behavior: 'instant'});
 }
-document.querySelectorAll('[data-open-upload]').forEach(button => button.addEventListener('click', showUpload));
-document.querySelectorAll('[data-back-home]').forEach(button => button.addEventListener('click', () => showHome()));
+function go(name) {
+  if (name === view) return;
+  setView(name);
+  history.pushState({page: name}, '', name === 'home' ? location.pathname + location.search : '#' + name);
+  onEnter(name);
+}
 window.addEventListener('popstate', () => {
-  if (location.hash === '#upload') { homeView.hidden = true; uploadView.hidden = false; }
-  else { uploadView.hidden = true; homeView.hidden = false; }
-  window.scrollTo({top: 0, behavior: 'instant'});
+  const h = location.hash.slice(1);
+  let name = (h === 'upload' || h === 'login') ? h : 'home';
+  if (name === 'upload' && !TOKEN) name = 'login';
+  setView(name);
+  onEnter(name);
 });
-if (location.hash === '#upload') { homeView.hidden = true; uploadView.hidden = false; }
+document.querySelectorAll('[data-back-home]').forEach(b => b.addEventListener('click', e => { e.preventDefault(); go('home'); }));
 
 document.querySelectorAll('.year').forEach(el => el.textContent = new Date().getFullYear());
 
@@ -345,21 +407,9 @@ async function api(path, opts = {}) {
   let res;
   try { res = await fetch(API_BASE + '/api' + path, {...opts, headers: {...(opts.headers || {}), 'X-Token': TOKEN}}); }
   catch (e) { throw new Error('Tidak bisa terhubung ke server. Pastikan VPS menyala dan Funnel aktif.'); }
-  if (res.status === 401) { TOKEN = ''; try { localStorage.removeItem('aurion_token'); } catch (e) {} throw new Error('Password salah'); }
+  if (res.status === 401) { TOKEN = ''; try { localStorage.removeItem('aurion_token'); } catch (e) {} onAuthLost(); throw new Error('Password salah'); }
   if (!res.ok) { let m = 'Terjadi kesalahan'; try { m = (await res.json()).detail || m; } catch {} throw new Error(m); }
   return res.json();
-}
-
-async function ensureLogin() {
-  while (true) {
-    if (!TOKEN) {
-      const p = prompt('Masukkan password Aurion Transkrip:');
-      if (!p) throw new Error('Password diperlukan');
-      TOKEN = p;
-    }
-    try { await api('/login', {method: 'POST'}); try { localStorage.setItem('aurion_token', TOKEN); } catch (e) {} return; }
-    catch (e) { if (e.message !== 'Password salah') throw e; alert('Password salah, coba lagi.'); }
-  }
 }
 
 function showError(msg) { $('errorMsg').textContent = msg; $('errorMsg').hidden = !msg; }
@@ -380,6 +430,7 @@ function uploadFile(file, terms) {
     xhr.upload.onprogress = e => { if (e.lengthComputable) { const p = Math.round(e.loaded / e.total * 100); setProgress(p, 'Mengunggah… ' + p + '%'); } };
     xhr.onload = () => {
       if (xhr.status === 200) return resolve(JSON.parse(xhr.responseText).id);
+      if (xhr.status === 401) { TOKEN = ''; try { localStorage.removeItem('aurion_token'); } catch (e) {} onAuthLost(); return reject(new Error('Sesi berakhir, silakan masuk lagi.')); }
       let m = 'Gagal mengunggah'; try { m = JSON.parse(xhr.responseText).detail || m; } catch {}
       reject(new Error(m));
     };
@@ -397,7 +448,7 @@ async function loadHistory() {
   clearTimeout(histTimer);
   if (!TOKEN || uploadView.hidden || !$('result').hidden) return;
   let items;
-  try { items = await api('/jobs'); } catch (e) { return; }
+  try { items = await api('/jobs'); } catch (e) { if (e.message !== 'Password salah') showError(e.message); return; }
   const box = $('histRows');
   box.innerHTML = '';
   $('history').hidden = items.length === 0;
@@ -452,7 +503,7 @@ async function loadHistory() {
 
 async function enterUpload() {
   showError('');
-  try { await ensureLogin(); } catch (e) { showError(e.message); return; }
+  if (!TOKEN) { onAuthLost('Masukkan password untuk melanjutkan.'); return; }
   loadHistory();
 }
 
@@ -535,7 +586,7 @@ processBtn.addEventListener('click', async () => {
   processBtn.disabled = true;
   showError('');
   try {
-    await ensureLogin();
+    if (!TOKEN) throw new Error('Sesi berakhir, silakan masuk lagi.');
     await uploadFile(file, $('terms').value.trim());
     $('progress').hidden = true;
     input.value = '';
@@ -573,8 +624,90 @@ $('replBtn').addEventListener('click', () => {
   if (n) { clearTimeout(saveTimer); saveTimer = setTimeout(saveEdits, 300); }
 });
 
-document.querySelectorAll('[data-open-upload]').forEach(b => b.addEventListener('click', enterUpload));
-if (location.hash === '#upload') enterUpload();
+/* ---------- Login & navigasi ---------- */
+function showLoginError(msg) { $('loginErr').textContent = msg || ''; }
+
+function onEnter(name) {
+  if (name === 'login') { showLoginError(''); setTimeout(() => { try { $('pwInput').focus(); } catch (e) {} }, 60); }
+  if (name === 'upload') enterUpload();
+}
+
+function onAuthLost(msg) {
+  if (view === 'login') return;
+  clearTimeout(histTimer);
+  go('login');
+  showLoginError(msg || 'Password salah atau sesi berakhir. Masukkan lagi.');
+}
+
+let starting = false;
+async function start() {
+  if (starting) return;
+  starting = true;
+  try {
+    if (TOKEN) {
+      try { await api('/login', {method: 'POST'}); go('upload'); return; }
+      catch (e) { if (view === 'login') return; go('login'); showLoginError(e.message); return; }
+    }
+    go('login');
+  } finally { starting = false; }
+}
+document.querySelectorAll('[data-open-upload]').forEach(b => b.addEventListener('click', start));
+
+$('loginForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const pw = $('pwInput').value;
+  if (!pw) { showLoginError('Isi password dulu.'); return; }
+  $('loginBtn').disabled = true;
+  $('loginBtn').textContent = 'Memeriksa…';
+  showLoginError('');
+  TOKEN = pw;
+  try {
+    await api('/login', {method: 'POST'});
+    try { localStorage.setItem('aurion_token', TOKEN); } catch (err) {}
+    $('pwInput').value = '';
+    go('upload');
+  } catch (err) {
+    TOKEN = '';
+    showLoginError(err.message);
+    if (err.message === 'Password salah') {
+      const f = $('loginForm');
+      f.classList.remove('shake'); void f.offsetWidth; f.classList.add('shake');
+      $('pwInput').select();
+    }
+  } finally {
+    $('loginBtn').disabled = false;
+    $('loginBtn').textContent = 'Masuk';
+  }
+});
+$('loginForm').addEventListener('animationend', e => e.currentTarget.classList.remove('shake'));
+
+$('eyeBtn').addEventListener('click', () => {
+  const show = $('pwInput').type === 'password';
+  $('pwInput').type = show ? 'text' : 'password';
+  $('eyeOn').hidden = show;
+  $('eyeOff').hidden = !show;
+  $('eyeBtn').setAttribute('aria-pressed', String(show));
+  $('eyeBtn').setAttribute('aria-label', show ? 'Sembunyikan password' : 'Tampilkan password');
+  $('pwInput').focus();
+});
+
+$('logoutBtn').addEventListener('click', () => {
+  TOKEN = '';
+  try { localStorage.removeItem('aurion_token'); } catch (e) {}
+  showList();
+  $('histRows').innerHTML = '';
+  $('history').hidden = true;
+  go('login');
+});
+
+(function initRoute() {
+  const h = location.hash.slice(1);
+  let name = (h === 'upload' || h === 'login') ? h : 'home';
+  if (name === 'upload' && !TOKEN) name = 'login';
+  history.replaceState({page: name}, '', name === 'home' ? location.pathname + location.search : '#' + name);
+  setView(name);
+  onEnter(name);
+})();
 </script>
 </body>
 </html>
