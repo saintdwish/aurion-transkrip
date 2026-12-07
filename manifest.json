@@ -1,0 +1,14 @@
+{
+  "name": "Aurion Transkrip",
+  "short_name": "Aurion",
+  "description": "Video ke transkrip dengan screenshot otomatis",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#030916",
+  "theme_color": "#050b18",
+  "icons": [
+    { "src": "icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
