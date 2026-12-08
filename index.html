@@ -177,6 +177,19 @@ url("bg.png") center/cover fixed,
 @keyframes cardIn{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:none}}
 @keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
 @media(prefers-reduced-motion:reduce){.login-card,.shake{animation:none}}
+
+/* Ikon feature card (Lucide, outline) */
+.feature-icon svg{display:block;box-sizing:content-box;width:30px;height:30px;padding:3px 0;margin:0 auto;fill:none;stroke:#20B9FF;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 6px rgba(32,185,255,.6)) drop-shadow(0 0 14px rgba(32,185,255,.35))}
+
+/* Pilihan bahasa */
+.langpick{width:min(460px,100%);margin:18px auto 0;text-align:left}
+.lp-label{display:block;font-size:12px;color:#9db2ce;margin-bottom:6px}
+.lp-opts{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:4px;border:1px solid rgba(91,153,218,.28);border-radius:12px;background:rgba(4,17,37,.6)}
+.lp-opts label{position:relative;cursor:pointer}
+.lp-opts input{position:absolute;opacity:0;pointer-events:none}
+.lp-opts span{display:flex;align-items:center;justify-content:center;height:40px;border-radius:9px;font-size:14px;font-weight:700;color:#9db2ce;transition:.2s}
+.lp-opts input:checked+span{color:#fff;background:linear-gradient(110deg,#087bff,#1456e9);box-shadow:0 6px 16px rgba(0,95,255,.3)}
+.lp-opts input:focus-visible+span{outline:2px solid #42caff;outline-offset:2px}
 </style>
 </head>
 <body>
@@ -213,10 +226,10 @@ url("bg.png") center/cover fixed,
       <div class="wave-line" aria-hidden="true"></div>
     </section>
     <section class="features container" id="homeFeatures">
-      <article class="feature"><div class="feature-icon">ϟ</div><h3>Fast &amp; Accurate</h3><p>Ubah audio dan video menjadi teks dengan alur yang praktis.</p></article>
-      <article class="feature"><div class="feature-icon">▥</div><h3>Multiple Formats</h3><p>Dukungan untuk berbagai format audio dan video.</p></article>
-      <article class="feature"><div class="feature-icon">⬡</div><h3>Secure &amp; Private</h3><p>Pengalaman transkripsi dengan perhatian pada privasi pengguna.</p></article>
-      <article class="feature"><div class="feature-icon">▣</div><h3>Easy to Use</h3><p>Antarmuka sederhana agar proses transkripsi mudah diikuti.</p></article>
+      <article class="feature"><div class="feature-icon"><svg class="lucide lucide-zap" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z"/></svg></div><h3>Fast &amp; Accurate</h3><p>Ubah audio dan video menjadi teks dengan alur yang praktis.</p></article>
+      <article class="feature"><div class="feature-icon"><svg class="lucide lucide-layers" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></svg></div><h3>Multiple Formats</h3><p>Dukungan untuk berbagai format audio dan video.</p></article>
+      <article class="feature"><div class="feature-icon"><svg class="lucide lucide-shield-check" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></div><h3>Secure &amp; Private</h3><p>Pengalaman transkripsi dengan perhatian pada privasi pengguna.</p></article>
+      <article class="feature"><div class="feature-icon"><svg class="lucide lucide-thumbs-up" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/></svg></div><h3>Easy to Use</h3><p>Antarmuka sederhana agar proses transkripsi mudah diikuti.</p></article>
     </section>
     <section class="sponsors container" id="homeSponsors">
       <div class="section-label">SPONSORED BY</div>
@@ -277,6 +290,13 @@ url("bg.png") center/cover fixed,
       <h3>Drag &amp; Drop Your Video Here</h3>
       <p class="hint">Supports MP4, MOV, AVI, and more (Max 500MB)</p>
       <p class="file-name" id="fileName" aria-live="polite">Belum ada file yang dipilih</p>
+      <div class="langpick" role="radiogroup" aria-label="Bahasa dalam video">
+        <span class="lp-label">Bahasa dalam video</span>
+        <div class="lp-opts">
+          <label><input type="radio" name="lang" value="id" checked><span>Indonesia</span></label>
+          <label><input type="radio" name="lang" value="en"><span>English</span></label>
+        </div>
+      </div>
       <div class="terms">
         <label for="terms">Istilah penting (opsional, bantu Whisper mengeja dengan benar)</label>
         <textarea id="terms" rows="2" maxlength="500" placeholder="Contoh: kehamilan ektopik, abortus imminens, misoprostol"></textarea>
@@ -419,12 +439,13 @@ function setProgress(pct, text) {
   $('progressText').textContent = text;
 }
 
-function uploadFile(file, terms) {
+function uploadFile(file, terms, lang) {
   return new Promise((resolve, reject) => {
     const xhr = new XMLHttpRequest();
     const fd = new FormData();
     fd.append('file', file);
     fd.append('terms', terms);
+    fd.append('lang', lang);
     xhr.open('POST', API_BASE + '/api/jobs');
     xhr.setRequestHeader('X-Token', TOKEN);
     xhr.upload.onprogress = e => { if (e.lengthComputable) { const p = Math.round(e.loaded / e.total * 100); setProgress(p, 'Mengunggah… ' + p + '%'); } };
@@ -470,7 +491,7 @@ async function loadHistory() {
     else if (j.status === 'error') { status = 'Gagal: ' + (j.error || 'tidak diketahui'); meta.classList.add('err'); }
     else if (j.status === 'queued') status = j.ahead > 0 ? 'Antre, ' + j.ahead + ' video di depan' : 'Menunggu giliran';
     else status = j.stage + '… ' + j.progress + '%';
-    meta.textContent = fmtDate(j.created) + ' · ' + status;
+    meta.textContent = fmtDate(j.created) + ' · ' + (j.lang === 'en' ? 'English' : 'Indonesia') + ' · ' + status;
     info.append(name, meta);
     if (j.status === 'processing') {
       const bar = document.createElement('div'); bar.className = 'bar';
@@ -587,7 +608,7 @@ processBtn.addEventListener('click', async () => {
   showError('');
   try {
     if (!TOKEN) throw new Error('Sesi berakhir, silakan masuk lagi.');
-    await uploadFile(file, $('terms').value.trim());
+    await uploadFile(file, $('terms').value.trim(), selectedLang());
     $('progress').hidden = true;
     input.value = '';
     fileName.textContent = '✓ Terunggah. Prosesnya berjalan di server, pantau di Riwayat di bawah. Kamu boleh menutup halaman ini.';
@@ -623,6 +644,26 @@ $('replBtn').addEventListener('click', () => {
   $('saveState').textContent = n ? n + ' diganti, menyimpan…' : 'Tidak ditemukan';
   if (n) { clearTimeout(saveTimer); saveTimer = setTimeout(saveEdits, 300); }
 });
+
+/* ---------- Pilihan bahasa ---------- */
+const TERMS_HINT = {
+  id: 'Contoh: kehamilan ektopik, abortus imminens, misoprostol',
+  en: 'Example: ectopic pregnancy, threatened abortion, misoprostol'
+};
+function selectedLang() {
+  const el = document.querySelector('input[name="lang"]:checked');
+  return el ? el.value : 'id';
+}
+function applyLang(lang) {
+  const el = document.querySelector('input[name="lang"][value="' + lang + '"]');
+  if (el) el.checked = true;
+  $('terms').placeholder = TERMS_HINT[selectedLang()];
+}
+document.querySelectorAll('input[name="lang"]').forEach(r => r.addEventListener('change', () => {
+  applyLang(selectedLang());
+  try { localStorage.setItem('aurion_lang', selectedLang()); } catch (e) {}
+}));
+try { applyLang(localStorage.getItem('aurion_lang') || 'id'); } catch (e) { applyLang('id'); }
 
 /* ---------- Login & navigasi ---------- */
 function showLoginError(msg) { $('loginErr').textContent = msg || ''; }
