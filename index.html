@@ -190,6 +190,90 @@ url("bg.png") center/cover fixed,
 .lp-opts span{display:flex;align-items:center;justify-content:center;height:40px;border-radius:9px;font-size:14px;font-weight:700;color:#9db2ce;transition:.2s}
 .lp-opts input:checked+span{color:#fff;background:linear-gradient(110deg,#087bff,#1456e9);box-shadow:0 6px 16px rgba(0,95,255,.3)}
 .lp-opts input:focus-visible+span{outline:2px solid #42caff;outline-offset:2px}
+/* Notifikasi */
+.pushbox{margin:22px auto 0;width:min(460px,100%);padding:14px 16px;border:1px solid rgba(91,153,218,.28);border-radius:14px;background:rgba(4,17,37,.6);text-align:left}
+.pushbox b{display:block;font-size:13px;margin-bottom:3px}
+.pushbox .pb-msg{display:block;font-size:12px;line-height:1.55;color:#9db2ce}
+.pushbox .pb-msg.err{color:#ff8c8c}
+.pushbox .pb-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.pushbox .btn{padding:9px 16px;font-size:12px}
+/* App shell: sidebar + halaman */
+.app{display:flex;min-height:100vh}
+.sidebar{position:fixed;top:0;left:0;bottom:0;width:256px;display:flex;flex-direction:column;padding:22px 16px 18px;background:rgba(3,9,20,.92);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border-right:1px solid rgba(48,145,255,.22);z-index:40;overflow-y:auto}
+.sb-brand{display:flex;align-items:center;gap:11px;padding:0 8px 22px;margin-bottom:22px;border-bottom:1px solid rgba(48,145,255,.14)}
+.sb-brand img{width:40px;height:40px;object-fit:contain;filter:drop-shadow(0 0 13px rgba(0,140,255,.35))}
+.sb-name{font-weight:850;font-size:15px;letter-spacing:-.3px;line-height:1.1}
+.sb-sub{font-size:10px;color:#91a9c8;margin-top:3px}
+.sb-label{margin:0 0 10px;padding:0 14px;font-size:10px;font-weight:800;letter-spacing:2px;color:#5f7897}
+.sb-nav,.sb-bottom{display:grid;gap:6px}
+.sb-bottom{margin-top:auto;padding-top:18px}
+.nav-link{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;border:0;border-left:3px solid transparent;border-radius:0 10px 10px 0;background:none;color:#9fb3ce;font-size:14px;font-weight:600;text-align:left;cursor:pointer;transition:.2s}
+.nav-link svg{width:19px;height:19px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.nav-link:hover{color:#fff;background:rgba(255,255,255,.04)}
+.nav-link.active{color:#35caff;background:linear-gradient(90deg,rgba(8,123,255,.22),transparent);border-left-color:#087bff}
+.nav-link:focus-visible{outline:2px solid #42caff;outline-offset:-2px}
+.sb-copy{margin:12px 0 0;text-align:center;font-size:10px;color:#566b88}
+.sb-overlay{position:fixed;inset:0;background:rgba(0,0,0,.62);z-index:39}
+.app-main{flex:1;min-width:0;margin-left:256px}
+.app-top{display:none}
+.menu-btn{width:42px;height:42px;display:grid;place-items:center;flex:none;border:1px solid rgba(159,194,235,.28);border-radius:12px;background:rgba(9,23,46,.7);color:#dbeaff;cursor:pointer}
+.menu-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.app-top-title{font-weight:750;font-size:15px}
+@media(max-width:900px){
+  .sidebar{transform:translateX(-100%);transition:transform .25s ease}
+  .sidebar.open{transform:none;box-shadow:0 0 60px rgba(0,0,0,.6)}
+  .app-main{margin-left:0}
+  .app-top{display:flex;align-items:center;gap:12px;height:64px;padding:0 15px;position:sticky;top:0;z-index:30;background:rgba(3,9,20,.88);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid rgba(48,145,255,.2)}
+  body.sb-open{overflow:hidden}
+}
+@media(prefers-reduced-motion:reduce){.sidebar{transition:none}}
+.page-wrap{padding:44px 0 70px}
+.pg-eyebrow{margin:0 0 10px;font-size:11px;font-weight:800;letter-spacing:2px;color:#35caff}
+.pg-title{margin:0 0 8px;font-size:clamp(26px,4vw,34px);letter-spacing:-1.2px}
+.pg-sub{margin:0 0 28px;color:#a9bdd8;font-size:14px;line-height:1.65}
+.sec-h{margin:0 0 14px;font-size:16px}
+.mt{margin-top:26px}
+.card{border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,rgba(13,32,61,.84),rgba(5,14,29,.72));padding:22px;box-shadow:0 18px 50px rgba(0,0,0,.28)}
+.card h3{margin:0 0 4px;font-size:16px}
+.card p{margin:0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:700px){.grid2{grid-template-columns:1fr}}
+.qa{display:flex;align-items:center;gap:14px;width:100%;text-align:left;color:inherit;font:inherit;cursor:pointer;transition:.2s}
+.qa:hover{border-color:#48d7ff;transform:translateY(-2px);box-shadow:0 0 38px rgba(0,160,255,.2)}
+.qa .ic{width:46px;height:46px;flex:none;display:grid;place-items:center;border-radius:13px;background:rgba(8,123,255,.16);border:1px solid rgba(63,171,255,.4);color:#35caff}
+.qa .ic svg,.qa .arr svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.qa .tx{flex:1;min-width:0}
+.qa b{display:block;font-size:15px}
+.qa small{display:block;margin-top:3px;color:#9db2ce;font-size:12px}
+.qa .arr{color:#6f8bb0;transition:.2s}
+.qa:hover .arr{color:#35caff;transform:translateX(3px)}
+.stat-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.stat-row.one{grid-template-columns:1fr}
+.stat{padding:14px;border-radius:12px;background:rgba(255,255,255,.035)}
+.stat .l{font-size:11px;color:#9db2ce;margin-bottom:4px}
+.stat .n{font-size:28px;font-weight:800}
+.stat .n small{margin-left:5px;font-size:12px;font-weight:500;color:#7189a9}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;min-height:24px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border:1px solid rgba(91,153,218,.28);border-radius:999px;background:rgba(4,17,37,.5);color:#bcd0ea;font-size:11px}
+.chip i{width:7px;height:7px;border-radius:50%;background:var(--c,#6f8bb0)}
+.chip.mute{color:#6f8bb0;border-style:dashed}
+.empty{margin:0;color:#7189a9;font-size:13px}
+.banner h3{font-size:20px;margin:6px 0 8px}
+.banner p:last-child{color:#a9bdd8;font-size:13px;line-height:1.65}
+.fld-l{display:block;margin-bottom:10px;font-size:11px;font-weight:800;letter-spacing:1.5px;color:#c4d4ea}
+.dl-field{position:relative}
+.dl-field svg{position:absolute;left:16px;top:50%;width:18px;height:18px;transform:translateY(-50%);fill:none;stroke:#35caff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.dl-field input{width:100%;padding:16px 16px 16px 46px;border:1px solid rgba(91,153,218,.28);border-radius:12px;background:rgba(4,17,37,.6);color:var(--ink);font:inherit;font-size:14px}
+.dl-field input:focus{outline:none;border-color:#35caff;box-shadow:0 0 0 3px rgba(8,123,255,.16)}
+.dl-opt{margin:18px 0 0;max-width:460px}
+.plats{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:18px 0 20px}
+.plats .lbl{font-size:10px;letter-spacing:1.5px;color:#6f8bb0;text-transform:uppercase;margin-right:4px}
+.dl-or{margin:22px 0 0;padding-top:18px;border-top:1px solid rgba(48,145,255,.16)}
+.dl-or .hint{margin:0 0 12px;text-align:left}
+.dl-or .btn{width:100%;margin-top:12px;padding:14px 20px}
+.dl-msg{min-height:18px;margin:14px 0 0;font-size:13px;text-align:center;color:#7189a9}
+.dl-msg.err{color:#ff8c8c}
+.dl-msg.ok{color:#68d5ff}
 </style>
 </head>
 <body>
@@ -264,22 +348,88 @@ url("bg.png") center/cover fixed,
 
 <!-- PAGE 2: VIDEO UPLOAD PAGE -->
 <div id="uploadView" class="view" hidden>
-  <header>
-    <div class="container nav">
-      <a class="brand" href="#" data-back-home aria-label="Aurion Transkrip Home">
-        <img src="logo.png" alt="Aurion Transkrip">
-        <div>
-          <div class="brand-name">Aurion Transkrip</div>
-          <div class="brand-sub">Video to Text Generator</div>
-        </div>
-      </a>
-      <div class="hdr-actions">
-        <button class="back-btn" type="button" data-back-home>← Home</button>
-        <button class="back-btn" type="button" id="logoutBtn">Keluar</button>
-      </div>
+ <div class="app">
+  <div class="sb-overlay" id="sbOverlay" hidden></div>
+  <aside class="sidebar" id="sidebar" aria-label="Menu utama">
+    <div class="sb-brand">
+      <img src="logo.png" alt="Aurion Transkrip">
+      <div><div class="sb-name">Aurion Transkrip</div><div class="sb-sub">Video to Text Generator</div></div>
     </div>
-  </header>
+    <p class="sb-label">MAIN MENU</p>
+    <nav class="sb-nav">
+      <button type="button" class="nav-link" data-page="dashboard"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg><span>Dashboard</span></button>
+      <button type="button" class="nav-link" data-page="transkrip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg><span>Transkrip</span></button>
+      <button type="button" class="nav-link" data-page="download"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg><span>Download Video</span></button>
+    </nav>
+    <div class="sb-bottom">
+      <button type="button" class="nav-link" data-back-home><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>Home</span></button>
+      <button type="button" class="nav-link" id="logoutBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg><span>Keluar</span></button>
+      <p class="sb-copy">© <span class="year"></span> Aurion Transkrip</p>
+    </div>
+  </aside>
+  <div class="app-main">
+    <div class="app-top">
+      <button type="button" class="menu-btn" id="menuBtn" aria-label="Buka menu" aria-expanded="false" aria-controls="sidebar"><svg viewBox="0 0 24 24" aria-hidden="true"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button>
+      <span class="app-top-title" id="pageTitle">Dashboard</span>
+    </div>
+
+<!-- Halaman: Dashboard -->
+<div id="page-dashboard" class="page" hidden>
+  <div class="container page-wrap">
+    <p class="pg-eyebrow">OVERVIEW</p>
+    <h1 class="pg-title">Halo!</h1>
+    <p class="pg-sub">Selamat datang di pusat kendali kamu.</p>
+
+    <h2 class="sec-h">Quick Actions</h2>
+    <div class="grid2">
+      <button type="button" class="card qa" data-page="transkrip" data-fresh="1">
+        <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></span>
+        <span class="tx"><b>Transkrip Baru</b><small>Ubah video menjadi teks</small></span>
+        <span class="arr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+      </button>
+      <button type="button" class="card qa" data-page="download">
+        <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></span>
+        <span class="tx"><b>Paste Link Video</b><small>Download video atau audio</small></span>
+        <span class="arr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+      </button>
+    </div>
+
+    <div class="grid2 mt">
+      <section class="card">
+        <p class="pg-eyebrow">TRANSCRIPTION</p>
+        <h3>Statistik Transkrip</h3>
+        <div class="stat-row">
+          <div class="stat"><div class="l">Total File</div><div class="n"><span id="stTr">–</span><small>File</small></div></div>
+          <div class="stat"><div class="l">Total Durasi</div><div class="n"><span id="stMin">–</span><small>Menit</small></div></div>
+        </div>
+      </section>
+      <section class="card">
+        <p class="pg-eyebrow">VIDEO DOWNLOAD</p>
+        <h3>Aktivitas Link</h3>
+        <div class="stat-row one">
+          <div class="stat"><div class="l">Total Diunduh</div><div class="n"><span id="stDl">–</span><small>Video</small></div></div>
+        </div>
+        <div class="chips" id="stPlats"></div>
+      </section>
+    </div>
+
+    <h2 class="sec-h mt">Transkrip Terakhir</h2>
+    <div class="rows" id="dashRecent"></div>
+    <p class="empty" id="dashEmpty" hidden>Belum ada transkrip. Mulai dengan video pertamamu.</p>
+    <p class="error-msg" id="dashErr" hidden></p>
+
+    <section class="card banner mt">
+      <p class="pg-eyebrow">AURION WORKSPACE</p>
+      <h3>Everything starts here.</h3>
+      <p>Kelola video, ekstrak audio, dan ubah konten menjadi teks dalam satu tempat.</p>
+    </section>
+  </div>
+</div>
+
+<!-- Halaman: Transkrip (isi tetap seperti sebelumnya) -->
+<div id="page-transkrip" class="page" hidden>
   <main class="container upload-main">
+
     <section class="intro">
       <div class="pill">AI-powered transcription</div>
       <h2>Ubah Video Menjadi <span>Teks</span></h2>
@@ -314,6 +464,15 @@ url("bg.png") center/cover fixed,
       </div>
       <p class="error-msg" id="errorMsg" hidden></p>
       <div class="formats"><span>MP4</span><span>MOV</span><span>AVI</span><span>MAX 500 MB</span></div>
+      <div class="pushbox" id="pushBox" hidden>
+        <b>🔔 Notifikasi</b>
+        <span class="pb-msg" id="pbMsg"></span>
+        <div class="pb-btns">
+          <button type="button" class="btn" id="pbOn" hidden>Aktifkan notifikasi</button>
+          <button type="button" class="btn ghost" id="pbTest" hidden>Kirim tes</button>
+          <button type="button" class="btn ghost" id="pbOff" hidden>Matikan</button>
+        </div>
+      </div>
     </section>
     <p class="footnote">Video diproses di server Aurion. Hasil berupa teks per kalimat dengan screenshot, bisa diedit lalu diekspor ke PDF atau Word.</p>
 
@@ -342,34 +501,128 @@ url("bg.png") center/cover fixed,
       <div class="rows" id="rows"></div>
     </section>
   </main>
-  <footer>© <span class="year"></span> Aurion Transkrip. All rights reserved.</footer>
+</div>
+
+<!-- Halaman: Download Video -->
+<div id="page-download" class="page" hidden>
+  <div class="container page-wrap">
+    <p class="pg-eyebrow">VIDEO DOWNLOADER</p>
+    <h1 class="pg-title">Download Video / Audio</h1>
+    <p class="pg-sub">Tempel link video untuk memulai proses download. File tidak disimpan di server: setelah siap, simpan langsung ke HP.</p>
+
+    <section class="card">
+      <label class="fld-l" for="dlUrl">VIDEO URL</label>
+      <div class="dl-field">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+        <input id="dlUrl" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Tempel link YouTube, TikTok, Facebook, Instagram, atau X di sini...">
+      </div>
+      <div class="langpick dl-opt" role="radiogroup" aria-label="Format unduhan">
+        <span class="lp-label">Format</span>
+        <div class="lp-opts">
+          <label><input type="radio" name="dlkind" value="video" checked><span>Video MP4</span></label>
+          <label><input type="radio" name="dlkind" value="audio"><span>Audio MP3</span></label>
+        </div>
+      </div>
+      <div class="plats">
+        <span class="lbl">Platform</span>
+        <span class="chip" style="--c:#ff6b6b"><i></i>YouTube</span>
+        <span class="chip" style="--c:#ff6fae"><i></i>TikTok</span>
+        <span class="chip" style="--c:#5aa2ff"><i></i>Facebook</span>
+        <span class="chip" style="--c:#e08ad8"><i></i>Instagram</span>
+        <span class="chip" style="--c:#dbe7f7"><i></i>X</span>
+      </div>
+      <button class="process-btn" id="dlBtn" type="button">Mulai Download</button>
+
+      <div class="dl-or">
+        <p class="hint">Atau ubah video dari link ini langsung menjadi transkrip, tanpa perlu mengunggah file.</p>
+        <div class="langpick dl-opt" role="radiogroup" aria-label="Bahasa dalam video" style="margin-top:0">
+          <span class="lp-label">Bahasa dalam video</span>
+          <div class="lp-opts">
+            <label><input type="radio" name="dlang" value="id" checked><span>Indonesia</span></label>
+            <label><input type="radio" name="dlang" value="en"><span>English</span></label>
+          </div>
+        </div>
+        <button class="btn ghost" id="dlTrBtn" type="button">Transkrip dari link ini</button>
+      </div>
+      <p class="dl-msg" id="dlMsg" aria-live="polite"></p>
+    </section>
+
+    <h2 class="sec-h mt">Unduhan</h2>
+    <div class="rows" id="dlRows"></div>
+    <p class="empty" id="dlEmpty">Belum ada unduhan.</p>
+  </div>
+</div>
+
+    <footer>© <span class="year"></span> Aurion Transkrip. All rights reserved.</footer>
+  </div>
+ </div>
 </div>
 
 <script>
 const homeView = document.getElementById('homeView');
 const loginView = document.getElementById('loginView');
 const uploadView = document.getElementById('uploadView');
-let view = 'home';
+let view = 'home', page = 'dashboard';
+const PAGES = ['dashboard', 'transkrip', 'download'];
+const PAGE_TITLES = {dashboard: 'Dashboard', transkrip: 'Transkrip', download: 'Download Video'};
+
+function routeFromHash() {
+  const h = location.hash.slice(1);
+  if (h === 'login') return {name: 'login'};
+  if (h === 'upload') return {name: 'upload', page: 'transkrip'};  // tautan lama (mis. dari notifikasi)
+  if (PAGES.includes(h)) return {name: 'upload', page: h};
+  return {name: 'home'};
+}
+function hashFor(name, pg) {
+  return name === 'home' ? location.pathname + location.search : '#' + (name === 'upload' ? pg : name);
+}
+
+function openSidebar() {
+  document.getElementById('sidebar').classList.add('open');
+  document.getElementById('sbOverlay').hidden = false;
+  document.body.classList.add('sb-open');
+  document.getElementById('menuBtn').setAttribute('aria-expanded', 'true');
+}
+function closeSidebar() {
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('sbOverlay').hidden = true;
+  document.body.classList.remove('sb-open');
+  document.getElementById('menuBtn').setAttribute('aria-expanded', 'false');
+}
 
 function setView(name) {
   view = name;
   homeView.hidden = name !== 'home';
   loginView.hidden = name !== 'login';
   uploadView.hidden = name !== 'upload';
+  closeSidebar();
   window.scrollTo({top: 0, behavior: 'instant'});
 }
-function go(name) {
-  if (name === view) return;
+function applyPage(pg) {
+  page = pg;
+  document.querySelectorAll('.page').forEach(el => { el.hidden = el.id !== 'page-' + pg; });
+  document.querySelectorAll('.nav-link[data-page]').forEach(b => {
+    const on = b.dataset.page === pg;
+    b.classList.toggle('active', on);
+    if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+  });
+  document.getElementById('pageTitle').textContent = PAGE_TITLES[pg];
+  document.title = PAGE_TITLES[pg] + ' · Aurion Transkrip';
+}
+function go(name, pg) {
+  if (name === 'upload') pg = PAGES.includes(pg) ? pg : page;
+  if (name === view && (name !== 'upload' || pg === page)) return;
   setView(name);
-  history.pushState({page: name}, '', name === 'home' ? location.pathname + location.search : '#' + name);
+  if (name === 'upload') applyPage(pg);
+  history.pushState({page: name, sub: pg}, '', hashFor(name, pg));
   onEnter(name);
 }
 window.addEventListener('popstate', () => {
-  const h = location.hash.slice(1);
-  let name = (h === 'upload' || h === 'login') ? h : 'home';
-  if (name === 'upload' && !TOKEN) name = 'login';
-  setView(name);
-  onEnter(name);
+  let r = routeFromHash();
+  if (r.name === 'upload' && !TOKEN) r = {name: 'login'};
+  setView(r.name);
+  if (r.name === 'upload') applyPage(r.page);
+  onEnter(r.name);
 });
 document.querySelectorAll('[data-back-home]').forEach(b => b.addEventListener('click', e => { e.preventDefault(); go('home'); }));
 
@@ -467,9 +720,10 @@ function fmtDate(ts) {
 
 async function loadHistory() {
   clearTimeout(histTimer);
-  if (!TOKEN || uploadView.hidden || !$('result').hidden) return;
+  if (!TOKEN || uploadView.hidden || page !== 'transkrip' || !$('result').hidden) return;
   let items;
   try { items = await api('/jobs'); } catch (e) { if (e.message !== 'Password salah') showError(e.message); return; }
+  if (!$('result').hidden || uploadView.hidden || page !== 'transkrip') return;  // pindah halaman / hasil dibuka selagi menunggu
   const box = $('histRows');
   box.innerHTML = '';
   $('history').hidden = items.length === 0;
@@ -522,15 +776,27 @@ async function loadHistory() {
   if (anyActive) histTimer = setTimeout(loadHistory, 3000);
 }
 
-async function enterUpload() {
-  showError('');
+function enterApp() {
   if (!TOKEN) { onAuthLost('Masukkan password untuk melanjutkan.'); return; }
-  loadHistory();
+  if (pendingJob && page !== 'transkrip') {  // tautan dari notifikasi selalu ke halaman Transkrip
+    applyPage('transkrip');
+    history.replaceState(history.state, '', hashFor('upload', 'transkrip'));
+  }
+  enterPage(page);
+}
+function enterPage(pg) {
+  clearTimeout(histTimer); clearTimeout(dlTimer);
+  if (pg === 'dashboard') loadDashboard();
+  else if (pg === 'download') { syncDlLang(); loadDownloads(); }
+  else { showError(''); loadHistory(); pushRefresh(); consumePendingJob(); }
 }
 
 async function openJob(id) {
-  try { renderResult(await api('/jobs/' + id)); }
-  catch (e) { alert(e.message); }
+  try {
+    const job = await api('/jobs/' + id);
+    if (job.status === 'done') renderResult(job);
+    else if (job.status === 'error') showError('Video "' + (job.filename || '') + '" gagal diproses: ' + (job.error || 'tidak diketahui'));
+  } catch (e) { if (e.message !== 'Password salah') showError('Hasil tidak ditemukan (mungkin sudah dihapus).'); }
 }
 
 /* ---------- Hasil ---------- */
@@ -665,17 +931,349 @@ document.querySelectorAll('input[name="lang"]').forEach(r => r.addEventListener(
 }));
 try { applyLang(localStorage.getItem('aurion_lang') || 'id'); } catch (e) { applyLang('id'); }
 
+
+
+/* ---------- Sidebar ---------- */
+document.getElementById('menuBtn').addEventListener('click', () => {
+  if (document.getElementById('sidebar').classList.contains('open')) closeSidebar(); else openSidebar();
+});
+document.getElementById('sbOverlay').addEventListener('click', closeSidebar);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSidebar(); });
+// simpan suntingan yang belum tersimpan sebelum berpindah hasil/halaman (agar tidak tercampur ke job lain)
+async function flushEdits() { if (currentJob) { clearTimeout(saveTimer); await saveEdits(); } }
+document.querySelectorAll('[data-page]').forEach(b => b.addEventListener('click', async () => {
+  closeSidebar();
+  if (b.dataset.fresh) { await flushEdits(); showList(); }  // "Transkrip Baru": tampilkan form unggah
+  go('upload', b.dataset.page);
+}));
+
+/* ---------- Dashboard ---------- */
+const PLAT = {youtube: ['YouTube', '#ff6b6b'], tiktok: ['TikTok', '#ff6fae'], facebook: ['Facebook', '#5aa2ff'], instagram: ['Instagram', '#e08ad8'], x: ['X', '#dbe7f7']};
+
+async function loadDashboard() {
+  if (!TOKEN) return;
+  $('dashErr').hidden = true;
+  let st, jobs;
+  try { [st, jobs] = await Promise.all([api('/stats'), api('/jobs')]); }
+  catch (e) { if (e.message !== 'Password salah') { $('dashErr').textContent = e.message; $('dashErr').hidden = false; } return; }
+  if (page !== 'dashboard') return;
+  $('stTr').textContent = st.transcripts;
+  $('stMin').textContent = st.minutes;
+  $('stDl').textContent = st.downloads;
+  const chips = $('stPlats');
+  chips.innerHTML = '';
+  const names = Object.keys(st.platforms || {});
+  if (!names.length) {
+    const c = document.createElement('span'); c.className = 'chip mute'; c.textContent = 'Belum ada unduhan'; chips.appendChild(c);
+  }
+  names.forEach(k => {
+    const c = document.createElement('span'); c.className = 'chip';
+    const dot = document.createElement('i'); dot.style.setProperty('--c', (PLAT[k] || ['', '#6f8bb0'])[1]);
+    c.append(dot, document.createTextNode(((PLAT[k] || [k])[0]) + ' · ' + st.platforms[k]));
+    chips.appendChild(c);
+  });
+  const box = $('dashRecent');
+  box.innerHTML = '';
+  const recent = jobs.slice(0, 3);
+  $('dashEmpty').hidden = recent.length > 0;
+  recent.forEach(j => {
+    const row = document.createElement('div'); row.className = 'hrow';
+    const info = document.createElement('div'); info.className = 'info';
+    const name = document.createElement('div'); name.className = 'name'; name.textContent = j.filename || 'Video';
+    const meta = document.createElement('div'); meta.className = 'meta';
+    let status;
+    if (j.status === 'done') status = 'Selesai · ' + j.count + ' kalimat';
+    else if (j.status === 'error') { status = 'Gagal: ' + (j.error || 'tidak diketahui'); meta.classList.add('err'); }
+    else if (j.status === 'queued') status = j.ahead > 0 ? 'Antre, ' + j.ahead + ' video di depan' : 'Menunggu giliran';
+    else status = j.stage + '… ' + j.progress + '%';
+    meta.textContent = fmtDate(j.created) + ' · ' + status;
+    info.append(name, meta);
+    const btns = document.createElement('div'); btns.className = 'btns';
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'btn';
+    b.textContent = j.status === 'done' ? 'Buka' : 'Lihat';
+    b.addEventListener('click', async () => {
+      await flushEdits();
+      if (j.status === 'done') pendingJob = j.id; else showList();
+      go('upload', 'transkrip');
+    });
+    btns.appendChild(b);
+    row.append(info, btns);
+    box.appendChild(row);
+  });
+}
+
+/* ---------- Download video ---------- */
+let dlTimer = null;
+function dlMsg(text, kind) { const el = $('dlMsg'); el.textContent = text || ''; el.className = 'dl-msg' + (kind ? ' ' + kind : ''); }
+function fmtSize(b) { return b >= 1048576 ? (b / 1048576).toFixed(b >= 10485760 ? 0 : 1) + ' MB' : Math.max(1, Math.round(b / 1024)) + ' KB'; }
+function validUrl(v) { try { const u = new URL(v); return u.protocol === 'http:' || u.protocol === 'https:'; } catch (e) { return false; } }
+function syncDlLang() {
+  const r = document.querySelector('input[name="dlang"][value="' + selectedLang() + '"]');
+  if (r) r.checked = true;
+}
+document.querySelectorAll('input[name="dlang"]').forEach(r => r.addEventListener('change', () => {
+  const m = document.querySelector('input[name="lang"][value="' + r.value + '"]');
+  if (m) { m.checked = true; m.dispatchEvent(new Event('change')); }
+}));
+
+async function loadDownloads() {
+  clearTimeout(dlTimer);
+  if (!TOKEN || uploadView.hidden || page !== 'download') return;
+  let data;
+  try { data = await api('/downloads'); }
+  catch (e) { if (e.message !== 'Password salah') dlMsg(e.message, 'err'); return; }
+  if (page !== 'download') return;
+  renderDownloads(data);
+  if (data.items.some(i => i.status === 'queued' || i.status === 'downloading' || i.status === 'ready')) dlTimer = setTimeout(loadDownloads, 2500);
+}
+
+function renderDownloads(data) {
+  $('dlBtn').disabled = $('dlTrBtn').disabled = !data.enabled;
+  if (!data.enabled) dlMsg(data.reason, 'err');
+  const box = $('dlRows');
+  box.innerHTML = '';
+  $('dlEmpty').hidden = data.items.length > 0;
+  data.items.forEach(i => {
+    const row = document.createElement('div'); row.className = 'hrow';
+    const info = document.createElement('div'); info.className = 'info';
+    const name = document.createElement('div'); name.className = 'name';
+    name.textContent = i.title || (i.status === 'error' ? 'Unduhan gagal' : 'Menyiapkan…');
+    const meta = document.createElement('div'); meta.className = 'meta';
+    const plat = (PLAT[i.platform] || [i.platform])[0] + ' · ' + (i.kind === 'audio' ? 'MP3' : 'MP4');
+    let status;
+    if (i.status === 'queued') status = 'Menunggu giliran';
+    else if (i.status === 'downloading') status = 'Mengunduh… ' + i.progress + '%';
+    else if (i.status === 'ready') status = 'Siap · ' + fmtSize(i.size) + ' · dihapus otomatis dalam ' + Math.max(1, Math.ceil(i.expires_in / 60)) + ' menit';
+    else if (i.status === 'sent') status = 'Terkirim ke HP';
+    else if (i.status === 'expired') status = 'Kedaluwarsa, file sudah dihapus dari server';
+    else { status = 'Gagal: ' + (i.error || 'tidak diketahui'); meta.classList.add('err'); }
+    meta.textContent = fmtDate(i.created) + ' · ' + plat + ' · ' + status;
+    info.append(name, meta);
+    if (i.status === 'downloading') {
+      const bar = document.createElement('div'); bar.className = 'bar';
+      const fill = document.createElement('i'); fill.style.width = i.progress + '%';
+      bar.appendChild(fill); info.appendChild(bar);
+    }
+    const btns = document.createElement('div'); btns.className = 'btns';
+    if (i.status === 'ready') {
+      const save = document.createElement('button'); save.type = 'button'; save.className = 'btn'; save.textContent = 'Simpan ke HP';
+      save.addEventListener('click', () => saveToPhone(i.id));
+      btns.appendChild(save);
+    }
+    if (i.status !== 'downloading') {
+      const del = document.createElement('button'); del.type = 'button'; del.className = 'btn ghost';
+      del.textContent = i.status === 'ready' ? 'Batalkan' : 'Hapus';
+      del.addEventListener('click', async () => {
+        try { await api('/downloads/' + i.id, {method: 'DELETE'}); } catch (e) { if (e.message !== 'Password salah') dlMsg(e.message, 'err'); }
+        loadDownloads();
+      });
+      btns.appendChild(del);
+    }
+    row.append(info, btns);
+    box.appendChild(row);
+  });
+}
+
+async function saveToPhone(id) {
+  try {
+    const d = await api('/downloads/' + id);  // cek dulu supaya tidak membuka halaman galat
+    if (d.status !== 'ready' && d.status !== 'sent') { dlMsg('File ini sudah tidak tersedia di server.', 'err'); loadDownloads(); return; }
+  } catch (e) { if (e.message !== 'Password salah') dlMsg(e.message, 'err'); return; }
+  dlMsg('Menyimpan ke HP… biarkan halaman ini terbuka sampai selesai.', 'ok');
+  location.href = API_BASE + '/api/downloads/' + id + '/file?token=' + encodeURIComponent(TOKEN);
+  setTimeout(loadDownloads, 4000);
+}
+
+$('dlBtn').addEventListener('click', async () => {
+  const url = $('dlUrl').value.trim();
+  if (!url) { dlMsg('Silakan masukkan link video terlebih dahulu.', 'err'); $('dlUrl').focus(); return; }
+  if (!validUrl(url)) { dlMsg('Format link tidak valid.', 'err'); return; }
+  const kind = document.querySelector('input[name="dlkind"]:checked').value;
+  $('dlBtn').disabled = true;
+  dlMsg('Mengirim…');
+  try {
+    await api('/downloads', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({url, kind})});
+    $('dlUrl').value = '';
+    dlMsg('Unduhan dimulai. Tombol "Simpan ke HP" muncul kalau sudah siap.', 'ok');
+    loadDownloads();
+  } catch (e) { if (e.message !== 'Password salah') dlMsg(e.message, 'err'); }
+  finally { $('dlBtn').disabled = false; }
+});
+
+$('dlTrBtn').addEventListener('click', async () => {
+  const url = $('dlUrl').value.trim();
+  if (!url) { dlMsg('Silakan masukkan link video terlebih dahulu.', 'err'); $('dlUrl').focus(); return; }
+  if (!validUrl(url)) { dlMsg('Format link tidak valid.', 'err'); return; }
+  const lang = document.querySelector('input[name="dlang"]:checked').value;
+  $('dlTrBtn').disabled = true;
+  dlMsg('Mengirim…');
+  try {
+    await api('/jobs/from-url', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({url, terms: '', lang})});
+    $('dlUrl').value = '';
+    dlMsg('');
+    go('upload', 'transkrip');  // prosesnya terlihat di Riwayat
+  } catch (e) { if (e.message !== 'Password salah') dlMsg(e.message, 'err'); }
+  finally { $('dlTrBtn').disabled = false; }
+});
+$('dlUrl').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); $('dlBtn').click(); } });
+
+/* ---------- Notifikasi (Web Push) ---------- */
+let pendingJob = null;
+(function readJobParam() {
+  try {
+    const u = new URL(location.href);
+    const id = u.searchParams.get('job');
+    if (id && /^[a-f0-9]{32}$/.test(id)) pendingJob = id;
+    if (u.searchParams.has('job')) {
+      u.searchParams.delete('job');
+      history.replaceState(history.state, '', u.pathname + u.search + u.hash);
+    }
+  } catch (e) {}
+})();
+function consumePendingJob() {
+  if (!pendingJob || !TOKEN) return;
+  const id = pendingJob;
+  pendingJob = null;
+  openJob(id);
+}
+
+const IS_IOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const IS_STANDALONE = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+let swReg = null;
+
+function pbShow(msg, opts = {}) {
+  $('pushBox').hidden = false;
+  $('pbMsg').textContent = msg;
+  $('pbMsg').classList.toggle('err', !!opts.err);
+  $('pbOn').hidden = !opts.on;
+  $('pbTest').hidden = !opts.sub;
+  $('pbOff').hidden = !opts.sub;
+  $('pbOn').disabled = false;
+}
+
+function pushSupported() {
+  return !!navigator.serviceWorker && 'PushManager' in window && 'Notification' in window;
+}
+
+function b64ToBytes(b64url) {
+  const pad = '='.repeat((4 - b64url.length % 4) % 4);
+  const raw = atob((b64url + pad).replace(/-/g, '+').replace(/_/g, '/'));
+  return Uint8Array.from(raw, c => c.charCodeAt(0));
+}
+
+async function getReg() {
+  if (!swReg) swReg = await navigator.serviceWorker.register('sw.js');
+  return navigator.serviceWorker.ready;
+}
+
+async function pushRefresh() {
+  if (!TOKEN) return;
+  if (!pushSupported()) {
+    if (IS_IOS && !IS_STANDALONE) pbShow('Untuk notifikasi di iPhone: buka menu Bagikan di Safari, pilih "Tambah ke Layar Utama" (iOS 16.4 ke atas), lalu buka aplikasi dari ikon itu.');
+    else if (IS_IOS) pbShow('Notifikasi butuh iOS 16.4 atau lebih baru.');
+    else $('pushBox').hidden = true;
+    return;
+  }
+  if (Notification.permission === 'denied') {
+    pbShow(IS_IOS ? 'Notifikasi diblokir. Buka Pengaturan iPhone > Notifikasi > Aurion, lalu izinkan.' : 'Notifikasi diblokir di browser ini. Izinkan lewat pengaturan situs.', {err: true});
+    return;
+  }
+  try {
+    const reg = await getReg();
+    const sub = await reg.pushManager.getSubscription();
+    if (sub && Notification.permission === 'granted') {
+      // pastikan server masih mengenal langganan ini (mis. setelah file langganan dihapus)
+      try { await api('/push/subscribe', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(sub.toJSON())}); }
+      catch (e) {
+        if (e.message === 'Password salah') return;
+        pbShow('Notifikasi terpasang di perangkat ini, tapi server belum bisa memakainya: ' + e.message, {err: true, sub: true});
+        return;
+      }
+      pbShow('Aktif di perangkat ini. Kamu bisa menutup aplikasi saat video diproses, dan akan diberi tahu kalau sudah selesai atau gagal.', {sub: true});
+      return;
+    }
+  } catch (e) { /* lanjut tampilkan tombol aktifkan */ }
+  if (IS_IOS && !IS_STANDALONE) { pbShow('Buka aplikasi dari ikon di Layar Utama (bukan dari Safari) untuk mengaktifkan notifikasi.'); return; }
+  pbShow('Aktifkan supaya kamu bisa meninggalkan aplikasi saat video diproses dan diberi tahu kalau sudah selesai.', {on: true});
+}
+
+$('pbOn').addEventListener('click', async () => {
+  $('pbOn').disabled = true;
+  try {
+    // Izin harus diminta langsung dari ketukan (iOS), sebelum menunggu jaringan.
+    const perm = await Notification.requestPermission();
+    if (perm !== 'granted') { pushRefresh(); return; }
+    const info = await api('/push/key');
+    if (!info.enabled) { pbShow('Server belum siap untuk notifikasi: ' + info.reason, {err: true, on: true}); return; }
+    const reg = await getReg();
+    let sub = await reg.pushManager.getSubscription();
+    if (sub) {
+      const cur = sub.options && sub.options.applicationServerKey ? new Uint8Array(sub.options.applicationServerKey) : null;
+      const want = b64ToBytes(info.key);
+      const same = cur && cur.length === want.length && cur.every((v, i) => v === want[i]);
+      if (!same) { await sub.unsubscribe(); sub = null; }
+    }
+    if (!sub) sub = await reg.pushManager.subscribe({userVisibleOnly: true, applicationServerKey: b64ToBytes(info.key)});
+    try {
+      await api('/push/subscribe', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(sub.toJSON())});
+    } catch (e) { try { await sub.unsubscribe(); } catch (e2) {} throw e; }
+    pbShow('Notifikasi aktif. Tekan "Kirim tes" untuk memastikan.', {sub: true});
+  } catch (e) {
+    if (e.message !== 'Password salah') pbShow('Gagal mengaktifkan: ' + e.message, {err: true, on: true});
+  }
+});
+
+$('pbTest').addEventListener('click', async () => {
+  $('pbTest').disabled = true;
+  try {
+    const reg = await getReg();
+    const sub = await reg.pushManager.getSubscription();
+    if (!sub) { pushRefresh(); return; }
+    const r = await api('/push/test', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({endpoint: sub.endpoint})});
+    if (r.sent) pbShow('Tes terkirim. Notifikasi akan muncul beberapa detik lagi.', {sub: true});
+    else pbShow('Tes gagal dikirim ke layanan notifikasi. Coba matikan lalu aktifkan lagi.', {err: true, sub: true});
+  } catch (e) {
+    if (e.message !== 'Password salah') pbShow('Tes gagal: ' + e.message, {err: true, sub: true});
+  } finally { $('pbTest').disabled = false; }
+});
+
+$('pbOff').addEventListener('click', async () => {
+  $('pbOff').disabled = true;
+  try {
+    const reg = await getReg();
+    const sub = await reg.pushManager.getSubscription();
+    if (sub) {
+      try { await api('/push/unsubscribe', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({endpoint: sub.endpoint})}); } catch (e) {}
+      await sub.unsubscribe();
+    }
+  } catch (e) {}
+  $('pbOff').disabled = false;
+  pushRefresh();
+});
+
+if (navigator.serviceWorker) {
+  navigator.serviceWorker.addEventListener('message', async e => {
+    if (!e.data || e.data.type !== 'open-job' || !/^[a-f0-9]{32}$/.test(e.data.id || '')) return;
+    pendingJob = e.data.id;
+    if (!TOKEN) { go('login'); return; }
+    if (view !== 'upload' || page !== 'transkrip') { await flushEdits(); go('upload', 'transkrip'); return; }  // enterPage membuka hasilnya
+    await flushEdits();  // jangan buang suntingan yang belum tersimpan
+    showList();
+    consumePendingJob();
+  });
+}
+
 /* ---------- Login & navigasi ---------- */
 function showLoginError(msg) { $('loginErr').textContent = msg || ''; }
 
 function onEnter(name) {
   if (name === 'login') { showLoginError(''); setTimeout(() => { try { $('pwInput').focus(); } catch (e) {} }, 60); }
-  if (name === 'upload') enterUpload();
+  if (name === 'upload') enterApp();
 }
 
 function onAuthLost(msg) {
   if (view === 'login') return;
-  clearTimeout(histTimer);
+  clearTimeout(histTimer); clearTimeout(dlTimer);
   go('login');
   showLoginError(msg || 'Password salah atau sesi berakhir. Masukkan lagi.');
 }
@@ -742,12 +1340,12 @@ $('logoutBtn').addEventListener('click', () => {
 });
 
 (function initRoute() {
-  const h = location.hash.slice(1);
-  let name = (h === 'upload' || h === 'login') ? h : 'home';
-  if (name === 'upload' && !TOKEN) name = 'login';
-  history.replaceState({page: name}, '', name === 'home' ? location.pathname + location.search : '#' + name);
-  setView(name);
-  onEnter(name);
+  let r = routeFromHash();
+  if (r.name === 'upload' && !TOKEN) r = {name: 'login'};
+  history.replaceState({page: r.name, sub: r.page}, '', hashFor(r.name, r.page));
+  setView(r.name);
+  if (r.name === 'upload') applyPage(r.page);
+  onEnter(r.name);
 })();
 </script>
 </body>
