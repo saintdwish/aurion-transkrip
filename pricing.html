@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pricing | Aurion Transkrip</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="config.js"></script>
+  <script src="auth.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      background: #030712;
+      color: #e5edf7;
+      overflow-x: hidden;
+    }
+
+    /* AMBIENT BACKGROUND */
+    .ambient {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(ellipse at 50% 40%, rgba(8,47,73,.20), transparent 55%),
+        radial-gradient(ellipse at 10% 80%, rgba(30,64,175,.12), transparent 45%),
+        #030712;
+    }
+
+    .glow {
+      position: absolute;
+      width: 550px;
+      height: 550px;
+      border-radius: 50%;
+      filter: blur(110px);
+      opacity: .18;
+      animation: float 14s ease-in-out infinite alternate;
+    }
+
+    .glow-one {
+      background: #0891b2;
+      top: 12%;
+      left: 28%;
+    }
+
+    .glow-two {
+      background: #2563eb;
+      right: -12%;
+      bottom: 0;
+      animation-delay: -6s;
+    }
+
+    .glow-three {
+      background: #0e7490;
+      left: -15%;
+      top: 50%;
+      animation-delay: -3s;
+      opacity: .10;
+    }
+
+    @keyframes float {
+      from { transform: translate3d(-25px,-15px,0) scale(.95); }
+      to { transform: translate3d(35px,25px,0) scale(1.12); }
+    }
+
+    /* BACKGROUND TYPOGRAPHY */
+    .outline-title {
+      position: absolute;
+      top: 100px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: clamp(100px,19vw,260px);
+      font-weight: 800;
+      letter-spacing: -.09em;
+      line-height: 1;
+      white-space: nowrap;
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(148,163,184,.09);
+      user-select: none;
+    }
+
+    .page-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* NAVIGATION */
+    .top-nav {
+      border-bottom: 1px solid rgba(148,163,184,.09);
+      background: rgba(3,7,18,.42);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    /* PRICING GRID */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    /* GLASS CARD */
+    .pricing-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      min-height: 590px;
+      padding: 27px 21px;
+      border-radius: 22px;
+      background: rgba(12,23,43,.34);
+      border: 1px solid rgba(186,220,255,.12);
+      backdrop-filter: blur(18px) saturate(135%);
+      -webkit-backdrop-filter: blur(18px) saturate(135%);
+      box-shadow:
+        0 25px 65px rgba(0,0,0,.20),
+        inset 0 1px 0 rgba(255,255,255,.055);
+      transition:
+        transform .35s ease,
+        border-color .35s ease,
+        background .35s ease,
+        box-shadow .35s ease;
+    }
+
+    .pricing-card:hover {
+      transform: translateY(-7px);
+      border-color: rgba(103,232,249,.30);
+      background: rgba(15,35,58,.48);
+      box-shadow: 0 25px 65px rgba(0,0,0,.28);
+    }
+
+    /* PRO HIGHLIGHT */
+    .pricing-card.featured {
+      border: 1px solid rgba(34,211,238,.75);
+      background: linear-gradient(
+        155deg,
+        rgba(8,47,73,.62),
+        rgba(10,24,45,.62) 55%,
+        rgba(12,23,43,.52)
+      );
+      box-shadow:
+        0 0 0 1px rgba(34,211,238,.12),
+        0 0 35px rgba(6,182,212,.17),
+        0 25px 70px rgba(0,0,0,.35),
+        inset 0 1px 0 rgba(255,255,255,.10);
+      transform: translateY(-13px);
+    }
+
+    .pricing-card.featured:hover {
+      transform: translateY(-20px);
+      box-shadow:
+        0 0 0 1px rgba(34,211,238,.2),
+        0 0 48px rgba(6,182,212,.25),
+        0 30px 75px rgba(0,0,0,.4);
+    }
+
+    .featured::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: linear-gradient(135deg,rgba(34,211,238,.08),transparent 40%);
+      pointer-events: none;
+    }
+
+    .popular-badge {
+      position: absolute;
+      top: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+      white-space: nowrap;
+      padding: 7px 15px;
+      border-radius: 30px;
+      background: linear-gradient(100deg,#0891b2,#2563eb);
+      color: white;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      box-shadow: 0 0 25px rgba(6,182,212,.4);
+    }
+
+    .plan-name {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.8px;
+      color: #94a3b8;
+    }
+
+    .price {
+      font-size: clamp(23px,2vw,31px);
+      line-height: 1.2;
+      font-weight: 800;
+      letter-spacing: -1.2px;
+      color: #f8fafc;
+      white-space: nowrap;
+    }
+
+    .price-unit {
+      color: #64748b;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0;
+    }
+
+    .feature-list {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      margin-top: 25px;
+      margin-bottom: 28px;
+    }
+
+    .feature {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 11px;
+      line-height: 1.55;
+      color: #cbd5e1;
+    }
+
+    .feature.yes i {
+      color: #22d3ee;
+      flex-shrink: 0;
+      margin-top: 1px;
+      filter: drop-shadow(0 0 5px rgba(34,211,238,.35));
+    }
+
+    .feature.no {
+      color: #64748b;
+      opacity: .38;
+    }
+
+    .feature.no i {
+      color: #94a3b8;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .divider {
+      height: 1px;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(148,163,184,.16),
+        transparent
+      );
+    }
+
+    /* BUTTONS */
+    .plan-button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      margin-top: auto;
+      padding: 12px 10px;
+      border: 1px solid rgba(148,163,184,.25);
+      border-radius: 11px;
+      color: #dbeafe;
+      background: rgba(255,255,255,.025);
+      font-size: 11px;
+      font-weight: 700;
+      transition: all .25s ease;
+      cursor: pointer;
+    }
+
+    .plan-button:hover {
+      background: rgba(34,211,238,.08);
+      border-color: rgba(34,211,238,.55);
+      color: #67e8f9;
+    }
+
+    .featured .plan-button {
+      color: #03111e;
+      background: linear-gradient(105deg,#22d3ee,#38bdf8);
+      border: 0;
+      box-shadow: 0 8px 28px rgba(6,182,212,.23);
+    }
+
+    .featured .plan-button:hover {
+      background: linear-gradient(105deg,#67e8f9,#60a5fa);
+      box-shadow: 0 8px 35px rgba(6,182,212,.42);
+      color: #020617;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 1100px) {
+      .pricing-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+        gap: 22px;
+      }
+
+      .pricing-card.featured {
+        transform: none;
+      }
+
+      .pricing-card.featured:hover {
+        transform: translateY(-7px);
+      }
+
+      .price {
+        font-size: 32px;
+      }
+
+      .feature {
+        font-size: 12px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .pricing-grid {
+        grid-template-columns: 1fr;
+        gap: 27px;
+      }
+
+      .pricing-card {
+        min-height: auto;
+        padding: 27px 23px;
+      }
+
+      .pricing-card.featured {
+        margin-top: 10px;
+      }
+
+      .price {
+        font-size: 34px;
+      }
+
+      .feature {
+        font-size: 12px;
+      }
+
+      .outline-title {
+        top: 120px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- BACKGROUND -->
+  <div class="ambient">
+    <div class="glow glow-one"></div>
+    <div class="glow glow-two"></div>
+    <div class="glow glow-three"></div>
+    <div class="outline-title">Pricing</div>
+  </div>
+
+  <!-- NAVIGATION -->
+  <nav class="top-nav relative z-10">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10 h-[76px] flex items-center justify-between">
+
+      <a href="index.html" class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-400 to-blue-600 flex items-center justify-center shadow-lg shadow-cyan-500/20">
+          <img src="logo.png" alt="Aurion Transkrip" class="w-6 h-6 object-contain">
+        </div>
+
+        <div>
+          <div class="text-white font-extrabold tracking-[2px] text-sm">
+            AURION <span class="text-cyan-400">TRANSKRIP</span>
+          </div>
+          <div class="text-[8px] text-slate-500 tracking-[2px] font-semibold">
+            MEDIA INTELLIGENCE PLATFORM
+          </div>
+        </div>
+      </a>
+
+      <div class="hidden sm:flex items-center gap-8 text-xs font-medium text-slate-400">
+        <a href="index.html" class="hover:text-white transition">Home</a>
+        <a href="index.html#homeFeatures" class="hover:text-white transition">Features</a>
+        <a href="pricing.html" class="text-cyan-400">Pricing</a>
+      </div>
+
+      <div class="flex items-center gap-3 sm:gap-5">
+        <a href="login.html" id="navLogin" class="text-xs font-medium text-slate-400 hover:text-white transition">Login</a>
+        <a href="signup.html" id="navStart" class="px-5 py-2.5 rounded-lg text-xs font-bold text-white bg-white/5 border border-white/10 hover:bg-cyan-500/10 hover:border-cyan-400/40 transition">
+          <span id="navStartLabel">Get Started</span>
+          <i data-lucide="arrow-up-right" class="inline w-3.5 h-3.5 ml-1"></i>
+        </a>
+      </div>
+
+    </div>
+  </nav>
+
+  <main class="page-content">
+
+    <!-- HEADING -->
+    <section class="pt-20 sm:pt-28 pb-16 px-5 text-center">
+
+      <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-cyan-400/20 bg-cyan-400/5 text-cyan-300 text-[10px] font-bold tracking-[1.5px] mb-6">
+        <span class="w-1.5 h-1.5 rounded-full bg-cyan-400 shadow-[0_0_8px_#22d3ee]"></span>
+        SIMPLE & TRANSPARENT PRICING
+      </div>
+
+      <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white mb-5">
+        Choose Your
+        <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 to-blue-500">
+          Power.
+        </span>
+      </h1>
+
+      <p class="max-w-xl mx-auto text-sm sm:text-base text-slate-400 leading-7">
+        Pilih paket yang sesuai dengan kebutuhan kreatifmu.
+        Mulai gratis, lalu tingkatkan produktivitas tanpa batas.
+      </p>
+
+    </section>
+
+    <!-- PRICING CARDS -->
+    <section class="max-w-[1600px] mx-auto px-5 xl:px-10 pb-24">
+
+      <div class="pricing-grid">
+
+        <!-- TRIAL -->
+        <article class="pricing-card">
+
+          <div>
+            <div class="flex items-center justify-between mb-7">
+              <span class="plan-name">TRIAL</span>
+
+              <div class="w-9 h-9 rounded-xl border border-white/10 bg-white/[.04] flex items-center justify-center">
+                <i data-lucide="gift" class="w-4 h-4 text-slate-400"></i>
+              </div>
+            </div>
+
+            <div class="price">Gratis</div>
+            <p class="text-xs text-slate-500 mt-2">Coba kemampuan dasar.</p>
+
+            <div class="divider mt-7"></div>
+
+            <div class="feature-list">
+              <div class="feature yes"><i data-lucide="check" class="w-4 h-4"></i><span>15 Token (3x Transkrip)</span></div>
+              <div class="feature yes"><i data-lucide="check" class="w-4 h-4"></i><span>Maks 5 Menit / Video</span></div>
+              <div class="feature yes"><i data-lucide="check" class="w-4 h-4"></i><span>Edit Teks Manual</span></div>
+              <div class="feature yes"><i data-lucide="check" class="w-4 h-4"></i><span>SS Otomatis (Watermark)</span></div>
+              <div class="feature no"><i data-lucide="x" class="w-4 h-4"></i><span>Prioritas Server</span></div>
+              <div class="feature no"><i data-lucide="x" class="w-4 h-4"></i><span>Upload Video Panjang</span></div>
+            </div>
+          </div>
+
+          <button onclick="selectPlan('TRIAL')" class="plan-button">
+            Mulai Trial 3x
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+
+        </article>
+
+        <!-- STARTER -->
+        <article class="pricing-card">
+
+          <div>
+            <div class="flex items-center justify-between mb-7">
+              <span class="plan-name">STARTER</span>
+
+              <div class="w-9 h-9 rounded-xl border border-white/10 bg-white/[.04] flex items-center justify-center">
+                <i data-lucide="zap" class="w-4 h-4 text-blue-400"></i>
+              </div>
+            </div>
+
+            <div class="price">Rp 29.000<span class="price-unit">/paket</span></div>
+            <p class="text-xs text-slate-500 mt-2">Untuk kebutuhan harian.</p>
+
+            <div class="divider mt-7"></div>
+
+            <div class="feature-list">
+              <div class="feature yes"><i data-lucide="check" class="w-4 h-4"></i><span>30 Token (30 Menit)</span></div>
+              <div class="feature yes"><i data-lucide="check" class="w-4 h-4"></i><span>Upload Maks 15 Menit</span></div>
+              <div class="feature yes"><i data-lucide="check" class="w-4 h-4"></i><span>Edit Teks Manual</span></div>
+              <div class="feature yes"><i data-lucide="check" class="w-4 h-4"></i><span>SS Otomatis (Tanpa Watermark)</span></div>
+              <div class="feature yes"><i data-lucide="check" class="w-4 h-4"></i><span>Export TXT</span></div>
+              <div class="feature no"><i data-lucide="x" class="w-4 h-4"></i><span>Prioritas Server</span></div>
+            </div>
+          </div>
+
+          <button onclick="selectPlan('STARTER')" class="plan-button">
+            Pilih Starter
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+
+        </article>
+
+        <!-- PRO -->
+        <article class="pricing-card featured">
+
+          <div class="popular-badge">✦ PALING POPULER</div>
+
+          <div>
+            <div class="flex items-center justify-between mb-7">
+              <span class="plan-name text-cyan-300">PRO PLAN</span>
+
+              <div class="w-9 h-9 rounded-xl border border-cyan-400/25 bg-cyan-400/10 flex items-center justify-center">
+                <i data-lucide="crown" class="w-4 h-4 text-cyan-300"></i>
+              </div>
+            </div>
+
+            <div class="price">Rp 89.000<span class="price-unit">/paket</span></div>
+            <p class="text-xs text-cyan-100/60 mt-2">Untuk kreator serius.</p>
+
+            <div class="divider mt-7"></div>
+
+            <div class="feature-list">
+              <div class="feature yes"><i data-lucide="check" class="w-4 h-4"></i><span>150 Token (150 Menit)</span></div>
+              <div class="feature yes"><i data-lucide="check" class="w-4 h-4"></i><span>Upload Maks 1 Jam</span></div>
+              <div class="feature yes"><i data-lucide="check" class="w-4 h-4"></i><span>Edit Teks Tanpa Batas</span></div>
+              <div class="feature yes"><i data-lucide="check" class="w-4 h-4"></i><span>SS Otomatis (No WM)</span></div>
+              <div class="feature yes"><i data-lucide="check" class="w-4 h-4"></i><span>Export TXT, SRT & PDF</span></div>
+              <div class="feature yes"><i data-lucide="check" class="w-4 h-4"></i><span>Prioritas Server</span></div>
+            </div>
+          </div>
+
+          <button onclick="selectPlan('PRO')" class="plan-button">
+            Upgrade ke Pro
+            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+          </button>
+
+        </article>
+
+        <!-- UNLIMITED -->
+        <article class="pricing-card">
+
+          <div>
+            <div class="flex items-center justify-between mb-7">
+              <span class="plan-name">UNLIMITED</span>
+
+              <div class="w-9 h-9 rounded-xl border border-white/10 bg-white/[.04] flex items-center justify-center">
+                <i data-lucide="infinity" class="w-4 h-4 text-purple-400"></i>
+              </div>
+            </div>
+
+            <div class="price">Rp 249.000<span class="price-unit">/paket</span></div>
+            <p class="text-xs text-slate-500 mt-2">Kapasitas maksimal.</p>
+
+            <div class="divider mt-7"></div>
+
+            <div class="feature-list">
+              <div class="feature yes"><i data-lucide="check" class="w-4 h-4"></i><span>Unlimited Transkrip</span></div>
+              <div class="feature yes"><i data-lucide="check" class="w-4 h-4"></i><span>Upload Tanpa Batas</span></div>
+              <div class="feature yes"><i data-lucide="check" class="w-4 h-4"></i><span>Edit Teks Tanpa Batas</span></div>
+              <div class="feature yes"><i data-lucide="check" class="w-4 h-4"></i><span>SS Otomatis (No WM)</span></div>
+              <div class="feature yes"><i data-lucide="check" class="w-4 h-4"></i><span>Semua Format Export</span></div>
+              <div class="feature yes"><i data-lucide="check" class="w-4 h-4"></i><span>Prioritas Utama & CS</span></div>
+            </div>
+          </div>
+
+          <button onclick="selectPlan('UNLIMITED')" class="plan-button">
+            Pilih Unlimited
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+
+        </article>
+
+      </div>
+    </section>
+
+    <!-- BOTTOM NOTE -->
+    <section class="max-w-3xl mx-auto px-6 pb-20 text-center">
+      <div class="divider mb-10"></div>
+
+      <div class="flex items-center justify-center gap-2 text-slate-400 text-xs mb-3">
+        <i data-lucide="shield-check" class="w-4 h-4 text-cyan-400"></i>
+        Simple, transparent, and flexible.
+      </div>
+
+      <p class="text-[11px] text-slate-600 leading-6">
+        1 token = 1 menit video. Token yang tersisa tidak hangus. Paket berbayar
+        diaktifkan oleh admin setelah pembayaran dikonfirmasi.
+      </p>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="relative z-10 border-t border-white/[.07] py-7 px-6">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+      <span class="text-[10px] tracking-[2px] font-bold text-slate-500">
+        © 2026 AURION TRANSKRIP
+      </span>
+
+      <span class="text-[10px] tracking-[1px] text-slate-600">
+        CAPTURE. CONVERT. CREATE.
+      </span>
+    </div>
+  </footer>
+
+  <script>
+    if (window.lucide) lucide.createIcons();
+
+    const loggedIn = !!AurionAuth.getToken();
+
+    // Sudah login: tombol kanan atas menuju dashboard.
+    if (loggedIn) {
+      document.getElementById('navLogin').classList.add('hidden');
+      document.getElementById('navStart').href = 'dashboard.html';
+      document.getElementById('navStartLabel').textContent = 'Dashboard';
+    }
+
+    // Belum login: ke signup. Sudah login: dashboard membuka popup paket yang dipilih.
+    function selectPlan(plan) {
+      const key = encodeURIComponent(plan.toLowerCase());
+      window.location.href = loggedIn
+        ? `dashboard.html?plan=${key}`
+        : `signup.html?plan=${key}`;
+    }
+  </script>
+
+</body>
+</html>
