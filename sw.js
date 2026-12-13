@@ -14,19 +14,22 @@ self.addEventListener('push', event => {
     icon: 'icon.png',
     badge: 'icon.png',
     tag: d.tag || undefined,
-    data: {url: d.url || './', id: d.id || ''},
+    data: {url: d.url || './dashboard.html', id: d.id || ''},
   }));
 });
 
 self.addEventListener('notificationclick', event => {
   event.notification.close();
   const data = event.notification.data || {};
-  const target = new URL(data.url || './', self.registration.scope);
+  const target = new URL(data.url || './dashboard.html', self.registration.scope);
   if (data.id) target.hash = '#upload';
   event.waitUntil((async () => {
     const list = await self.clients.matchAll({type: 'window', includeUncontrolled: true});
     for (const c of list) {
-      if (c.url.startsWith(self.registration.scope)) {
+      // Hanya halaman aplikasi (dashboard.html) yang bisa membuka hasil; halaman lain tidak mengenal pesan ini.
+      let path = '';
+      try { path = new URL(c.url).pathname; } catch (e) {}
+      if (c.url.startsWith(self.registration.scope) && path.endsWith('/dashboard.html')) {
         try { await c.focus(); } catch (e) {}
         if (data.id) c.postMessage({type: 'open-job', id: data.id});
         return;
