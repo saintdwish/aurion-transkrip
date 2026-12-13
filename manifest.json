@@ -2,7 +2,7 @@
   "name": "Aurion Transkrip",
   "short_name": "Aurion",
   "description": "Video ke transkrip dengan screenshot otomatis",
-  "start_url": "./",
+  "start_url": "./dashboard.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
