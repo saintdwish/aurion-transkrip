@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Log In | Aurion Transkrip</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="config.js"></script>
+  <script src="auth.js"></script>
+
+  <style>
+    * {
+      font-family: 'Inter', sans-serif;
+    }
+
+    body {
+      background: #030712;
+      overflow-x: hidden;
+    }
+
+    /* ANIMATED BACKGROUND */
+    .animated-background {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse at 50% 50%, #0b1930 0%, #030712 75%);
+    }
+
+    .aurora {
+      position: absolute;
+      width: 65vw;
+      height: 65vw;
+      max-width: 850px;
+      max-height: 850px;
+      border-radius: 50%;
+      filter: blur(100px);
+      opacity: 0.19;
+      will-change: transform;
+    }
+
+    .aurora-one {
+      background: #075985;
+      top: -35%;
+      left: -15%;
+      animation: auroraOne 18s ease-in-out infinite alternate;
+    }
+
+    .aurora-two {
+      background: #1d4ed8;
+      bottom: -40%;
+      right: -15%;
+      animation: auroraTwo 22s ease-in-out infinite alternate;
+    }
+
+    .aurora-three {
+      background: #0891b2;
+      top: 35%;
+      left: 35%;
+      width: 40vw;
+      height: 40vw;
+      opacity: 0.10;
+      animation: auroraThree 16s ease-in-out infinite alternate;
+    }
+
+    @keyframes auroraOne {
+      0% {
+        transform: translate(0, 0) scale(1);
+      }
+      100% {
+        transform: translate(25vw, 18vh) scale(1.3);
+      }
+    }
+
+    @keyframes auroraTwo {
+      0% {
+        transform: translate(0, 0) scale(1);
+      }
+      100% {
+        transform: translate(-25vw, -15vh) scale(1.25);
+      }
+    }
+
+    @keyframes auroraThree {
+      0% {
+        transform: translate(-10vw, -8vh) scale(0.8);
+      }
+      100% {
+        transform: translate(15vw, 10vh) scale(1.3);
+      }
+    }
+
+    /* FLOATING PARTICLES */
+    .particles {
+      position: absolute;
+      inset: 0;
+    }
+
+    .particle {
+      position: absolute;
+      width: 3px;
+      height: 3px;
+      background: #67e8f9;
+      border-radius: 50%;
+      opacity: 0;
+      box-shadow: 0 0 12px 2px rgba(34, 211, 238, 0.6);
+      animation: floatParticle linear infinite;
+    }
+
+    @keyframes floatParticle {
+      0% {
+        transform: translate3d(0, 20px, 0);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.65;
+      }
+      85% {
+        opacity: 0.45;
+      }
+      100% {
+        transform: translate3d(45px, -100vh, 0);
+        opacity: 0;
+      }
+    }
+
+    /* SUBTLE GRID */
+    .background-grid {
+      position: absolute;
+      inset: 0;
+      opacity: 0.12;
+      background-image:
+        linear-gradient(rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+      background-size: 65px 65px;
+      mask-image: linear-gradient(to bottom, transparent, black 30%, black 70%, transparent);
+    }
+
+    /* GLASS FORM */
+    .glass-panel {
+      background: rgba(10, 18, 35, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.13);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      box-shadow:
+        0 25px 80px rgba(0, 0, 0, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    }
+
+    .input-field {
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(148, 163, 184, 0.17);
+      transition: 0.25s ease;
+    }
+
+    .input-field:focus-within {
+      border-color: rgba(6, 182, 212, 0.65);
+      box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.08);
+    }
+
+    .login-button {
+      background: linear-gradient(100deg, #0891b2, #2563eb);
+      transition: 0.3s ease;
+    }
+
+    .login-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(6, 182, 212, 0.22);
+    }
+
+    .brand-glow {
+      text-shadow: 0 0 30px rgba(34, 211, 238, 0.22);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .aurora,
+      .particle {
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body class="min-h-screen text-white">
+
+  <!-- ANIMATED BACKGROUND -->
+  <div class="animated-background">
+    <div class="aurora aurora-one"></div>
+    <div class="aurora aurora-two"></div>
+    <div class="aurora aurora-three"></div>
+    <div class="background-grid"></div>
+    <div class="particles" id="particles"></div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <main class="relative z-10 min-h-screen grid lg:grid-cols-2">
+
+    <!-- LEFT BRANDING -->
+    <section class="hidden lg:flex flex-col justify-between p-14 xl:p-20 relative">
+
+      <div>
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-xl bg-cyan-400/10 border border-cyan-300/20 flex items-center justify-center">
+            <img src="logo.png" alt="Aurion Transkrip" class="w-8 h-8 object-contain">
+          </div>
+          <div>
+            <h1 class="font-extrabold tracking-[0.16em] text-xl brand-glow">AURION TRANSKRIP</h1>
+            <p class="text-[9px] tracking-[0.28em] text-slate-400">MEDIA INTELLIGENCE PLATFORM</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="max-w-lg">
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-cyan-400/20 bg-cyan-400/5 text-cyan-300 text-xs mb-7">
+          <span class="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse"></span>
+          YOUR MEDIA WORKSPACE
+        </div>
+
+        <h2 class="text-5xl xl:text-6xl font-bold leading-[1.15] tracking-tight">
+          Your Videos.
+          <span class="block bg-gradient-to-r from-cyan-300 to-blue-500 bg-clip-text text-transparent">
+            Your Intelligence.
+          </span>
+        </h2>
+
+        <p class="text-slate-400 leading-7 mt-6 max-w-md">
+          Transform your video content into searchable insights.
+          Transcribe, capture, and organize your media in one workspace.
+        </p>
+
+        <div class="grid grid-cols-2 gap-4 mt-10 max-w-md">
+          <div class="glass-panel rounded-xl p-4">
+            <i data-lucide="audio-lines" class="text-cyan-300 w-5 h-5 mb-3"></i>
+            <p class="text-sm font-semibold">AI Transcription</p>
+            <p class="text-xs text-slate-500 mt-1">Video to text</p>
+          </div>
+
+          <div class="glass-panel rounded-xl p-4">
+            <i data-lucide="image" class="text-blue-300 w-5 h-5 mb-3"></i>
+            <p class="text-sm font-semibold">Smart Capture</p>
+            <p class="text-xs text-slate-500 mt-1">Automatic screenshots</p>
+          </div>
+
+          <div class="glass-panel rounded-xl p-4">
+            <i data-lucide="download" class="text-cyan-300 w-5 h-5 mb-3"></i>
+            <p class="text-sm font-semibold">Media Import</p>
+            <p class="text-xs text-slate-500 mt-1">Flexible media input</p>
+          </div>
+
+          <div class="glass-panel rounded-xl p-4">
+            <i data-lucide="file-output" class="text-blue-300 w-5 h-5 mb-3"></i>
+            <p class="text-sm font-semibold">Export Ready</p>
+            <p class="text-xs text-slate-500 mt-1">PDF & DOCX</p>
+          </div>
+        </div>
+      </div>
+
+      <p class="text-xs text-slate-600 tracking-wider">
+        CAPTURE. CONVERT. CREATE.
+      </p>
+    </section>
+
+    <!-- RIGHT LOGIN -->
+    <section class="flex items-center justify-center p-6 sm:p-10 lg:p-14">
+
+      <div class="w-full max-w-md">
+
+        <!-- MOBILE BRAND -->
+        <div class="flex lg:hidden items-center justify-center gap-3 mb-10">
+          <div class="w-10 h-10 rounded-xl bg-cyan-400/10 border border-cyan-300/20 flex items-center justify-center">
+            <img src="logo.png" alt="Aurion Transkrip" class="w-7 h-7 object-contain">
+          </div>
+          <div>
+            <h1 class="font-extrabold tracking-[0.16em] text-lg">AURION TRANSKRIP</h1>
+            <p class="text-[8px] tracking-[0.25em] text-slate-400">MEDIA INTELLIGENCE PLATFORM</p>
+          </div>
+        </div>
+
+        <div class="glass-panel rounded-3xl p-7 sm:p-10">
+
+          <div class="mb-8">
+            <p class="text-cyan-300 text-xs font-semibold tracking-[0.2em] mb-3">
+              WELCOME BACK
+            </p>
+            <h2 class="text-3xl font-bold tracking-tight">Log In</h2>
+            <p class="text-slate-400 text-sm mt-2">
+              Masuk ke akun Aurion Transkrip Anda.
+            </p>
+          </div>
+
+          <form id="loginForm" class="space-y-5">
+
+            <div>
+              <label class="text-sm text-slate-300 mb-2 block">Email Address</label>
+              <div class="input-field rounded-xl flex items-center px-4">
+                <i data-lucide="mail" class="w-4 h-4 text-slate-500"></i>
+                <input
+                  id="email"
+                  type="email"
+                  required
+                  autocomplete="email"
+                  placeholder="name@example.com"
+                  class="w-full bg-transparent outline-none px-3 py-3.5 text-sm text-white placeholder:text-slate-600"
+                >
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between items-center mb-2">
+                <label class="text-sm text-slate-300">Password</label>
+                <a href="#" id="forgotLink" class="text-xs text-cyan-400 hover:text-cyan-300">
+                  Forgot password?
+                </a>
+              </div>
+
+              <div class="input-field rounded-xl flex items-center px-4">
+                <i data-lucide="lock" class="w-4 h-4 text-slate-500"></i>
+                <input
+                  id="password"
+                  type="password"
+                  required
+                  autocomplete="current-password"
+                  placeholder="Enter your password"
+                  class="w-full bg-transparent outline-none px-3 py-3.5 text-sm text-white placeholder:text-slate-600"
+                >
+                <button type="button" id="togglePassword" class="text-slate-500 hover:text-cyan-300">
+                  <i data-lucide="eye" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between text-xs">
+              <label class="flex items-center gap-2 text-slate-400 cursor-pointer">
+                <input type="checkbox" id="remember" checked class="accent-cyan-400">
+                Remember me
+              </label>
+              <span class="text-slate-500">Secure log in</span>
+            </div>
+
+            <button
+              type="submit"
+              id="submitBtn"
+              class="login-button w-full rounded-xl py-4 font-semibold text-sm flex items-center justify-center gap-2"
+            >
+              <span id="submitLabel">Log In</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+
+            <p id="formMessage" role="alert" class="hidden text-xs text-center leading-5 text-rose-300"></p>
+
+          </form>
+
+          <p class="text-center text-sm text-slate-400 mt-8">
+            Don't have an account?
+            <a href="signup.html" class="text-cyan-400 font-semibold hover:text-cyan-300">
+              Create account
+            </a>
+          </p>
+
+        </div>
+
+        <p class="text-center text-xs text-slate-600 mt-6">
+          © 2026 AURION TRANSKRIP. All rights reserved.
+        </p>
+
+      </div>
+    </section>
+  </main>
+
+  <script>
+    function icons() { if (window.lucide) lucide.createIcons(); }
+    icons();
+
+    // Generate floating particles
+    const particleContainer = document.getElementById('particles');
+
+    for (let i = 0; i < 35; i++) {
+      const particle = document.createElement('span');
+      particle.className = 'particle';
+
+      particle.style.left = Math.random() * 100 + '%';
+      particle.style.top = (Math.random() * 100 + 100) + '%';
+      particle.style.animationDuration = (12 + Math.random() * 20) + 's';
+      particle.style.animationDelay = (Math.random() * 20) + 's';
+
+      const size = 1 + Math.random() * 2;
+      particle.style.width = size + 'px';
+      particle.style.height = size + 'px';
+
+      particleContainer.appendChild(particle);
+    }
+
+    // Password visibility
+    const password = document.getElementById('password');
+    const toggle = document.getElementById('togglePassword');
+
+    toggle.addEventListener('click', () => {
+      const hidden = password.type === 'password';
+      password.type = hidden ? 'text' : 'password';
+      toggle.innerHTML = hidden
+        ? '<i data-lucide="eye-off" class="w-4 h-4"></i>'
+        : '<i data-lucide="eye" class="w-4 h-4"></i>';
+      icons();
+    });
+
+    // ===== Log in ke backend =====
+    const params = new URLSearchParams(location.search);
+    const nextPage = AurionAuth.safeNext(params.get('next'), 'dashboard.html');
+    const form = document.getElementById('loginForm');
+    const btn = document.getElementById('submitBtn');
+    const label = document.getElementById('submitLabel');
+    const msg = document.getElementById('formMessage');
+
+    function showMessage(text, ok) {
+      msg.textContent = text;
+      msg.classList.remove('hidden', 'text-rose-300', 'text-cyan-300');
+      msg.classList.add(ok ? 'text-cyan-300' : 'text-rose-300');
+    }
+
+    function setBusy(busy) {
+      btn.disabled = busy;
+      btn.classList.toggle('opacity-70', busy);
+      btn.classList.toggle('cursor-wait', busy);
+      label.textContent = busy ? 'Memproses...' : 'Log In';
+    }
+
+    if (params.get('expired')) showMessage('Sesi berakhir. Silakan masuk lagi.', false);
+    if (params.get('banned')) showMessage('Akun ini diblokir. Hubungi admin untuk informasi lebih lanjut.', false);
+
+    // Sudah punya sesi yang valid: langsung ke dashboard.
+    (async () => {
+      if (!AurionAuth.getToken()) return;
+      try {
+        await AurionAuth.get('/api/auth/me');
+        location.replace(nextPage);
+      } catch (e) {
+        if (e.status === 401 || e.status === 403) AurionAuth.clear();
+      }
+    })();
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      msg.classList.add('hidden');
+      const email = document.getElementById('email').value.trim();
+      const pass = password.value;
+      if (!email || !pass) { showMessage('Email dan password wajib diisi.', false); return; }
+      setBusy(true);
+      try {
+        const res = await AurionAuth.post('/api/auth/login', { userInput: email, password: pass });
+        AurionAuth.setToken(res.token, document.getElementById('remember').checked);
+        showMessage('Berhasil masuk. Mengalihkan...', true);
+        location.href = nextPage;
+      } catch (err) {
+        showMessage(err.message, false);
+        setBusy(false);
+      }
+    });
+
+    // Belum ada email otomatis, jadi reset password lewat admin.
+    document.getElementById('forgotLink').addEventListener('click', (e) => {
+      e.preventDefault();
+      const url = AurionAuth.contact();
+      if (url) { window.open(url, '_blank', 'noopener'); return; }
+      showMessage('Lupa password? Hubungi admin untuk mengatur ulang password Anda.', false);
+    });
+  </script>
+
+</body>
+</html>
