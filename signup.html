@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign Up | Aurion Transkrip</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<script src="config.js"></script>
+<script src="auth.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box;font-family:Inter,sans-serif}
+body{margin:0;min-height:100vh;background:#030712;color:white;overflow-x:hidden}
+
+/* AMBIENT BACKGROUND */
+.scene{
+ position:fixed;inset:0;overflow:hidden;z-index:0;
+ background:radial-gradient(ellipse at 50% 45%,#101c35 0%,#070e1e 48%,#030712 100%);
+ pointer-events:none;
+}
+.light{
+ position:absolute;border-radius:50%;
+ filter:blur(85px);will-change:transform;
+}
+.light.one{
+ width:650px;height:500px;top:-220px;left:-180px;
+ background:rgba(20,95,170,.23);
+ animation:driftOne 22s ease-in-out infinite alternate;
+}
+.light.two{
+ width:600px;height:550px;right:-200px;bottom:-250px;
+ background:rgba(18,83,180,.22);
+ animation:driftTwo 26s ease-in-out infinite alternate;
+}
+.light.three{
+ width:450px;height:350px;left:35%;top:35%;
+ background:rgba(8,145,178,.12);
+ animation:driftThree 19s ease-in-out infinite alternate;
+}
+@keyframes driftOne{
+ from{transform:translate(0,0) scale(1)}
+ to{transform:translate(260px,170px) scale(1.2)}
+}
+@keyframes driftTwo{
+ from{transform:translate(0,0) scale(1)}
+ to{transform:translate(-220px,-180px) scale(1.18)}
+}
+@keyframes driftThree{
+ from{transform:translate(-100px,50px) scale(.9)}
+ to{transform:translate(160px,-100px) scale(1.2)}
+}
+
+/* FLOWING LIGHT */
+.flow{
+ position:absolute;width:120%;height:360px;left:-10%;
+ border-radius:50%;
+ border-top:1px solid rgba(91,185,255,.13);
+ filter:blur(2px);opacity:.55;
+}
+.flow.a{
+ top:24%;
+ animation:flowA 18s ease-in-out infinite alternate;
+}
+.flow.b{
+ top:38%;
+ border-color:rgba(45,160,210,.10);
+ animation:flowB 23s ease-in-out infinite alternate;
+}
+.flow.c{
+ top:52%;
+ border-color:rgba(80,140,255,.09);
+ animation:flowA 28s ease-in-out infinite alternate-reverse;
+}
+@keyframes flowA{
+ from{transform:translateX(-5%) rotate(-13deg) scaleY(.9)}
+ to{transform:translateX(5%) rotate(-8deg) scaleY(1.12)}
+}
+@keyframes flowB{
+ from{transform:translateX(4%) rotate(-10deg) scaleY(1.1)}
+ to{transform:translateX(-4%) rotate(-16deg) scaleY(.85)}
+}
+
+/* PARTICLES */
+.particles{position:absolute;inset:0}
+.particle{
+ position:absolute;bottom:-20px;border-radius:50%;
+ background:#9be8ff;
+ box-shadow:0 0 9px 2px rgba(56,189,248,.38);
+ animation:rise linear infinite;
+}
+@keyframes rise{
+ 0%{transform:translate3d(0,0,0);opacity:0}
+ 12%{opacity:var(--opacity)}
+ 80%{opacity:var(--opacity)}
+ 100%{transform:translate3d(var(--drift),-110vh,0);opacity:0}
+}
+.vignette{
+ position:absolute;inset:0;
+ background:radial-gradient(ellipse at center,transparent 30%,rgba(1,4,12,.48) 100%);
+}
+.noise{
+ position:absolute;inset:0;opacity:.025;
+ background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+}
+
+/* FROSTED GLASS */
+.glass{
+ background:rgba(12,23,43,.30);
+ border:1px solid rgba(186,220,255,.16);
+ backdrop-filter:blur(12px) saturate(135%);
+ -webkit-backdrop-filter:blur(12px) saturate(135%);
+ box-shadow:
+  0 25px 70px rgba(0,0,0,.22),
+  inset 0 1px 0 rgba(255,255,255,.09),
+  inset 0 -1px 0 rgba(255,255,255,.025);
+}
+.field{
+ background:rgba(8,18,35,.28);
+ border:1px solid rgba(186,220,255,.13);
+ transition:.25s ease;
+}
+.field:focus-within{
+ background:rgba(12,30,52,.42);
+ border-color:rgba(56,189,248,.55);
+ box-shadow:0 0 0 3px rgba(56,189,248,.07);
+}
+.btn{
+ background:linear-gradient(110deg,#087eaa,#2563c9);
+ transition:.25s;
+}
+.btn:hover{
+ transform:translateY(-2px);
+ box-shadow:0 10px 30px rgba(14,165,233,.22);
+}
+.brand{
+ background:linear-gradient(100deg,#e0f2fe,#67d5f5,#93aefc);
+ -webkit-background-clip:text;
+ background-clip:text;
+ color:transparent;
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+
+<body>
+
+<!-- BACKGROUND -->
+<div class="scene">
+ <div class="light one"></div>
+ <div class="light two"></div>
+ <div class="light three"></div>
+ <div class="flow a"></div>
+ <div class="flow b"></div>
+ <div class="flow c"></div>
+ <div class="particles" id="particles"></div>
+ <div class="vignette"></div>
+ <div class="noise"></div>
+</div>
+
+<main class="relative z-10 min-h-screen grid lg:grid-cols-2">
+
+<!-- LEFT BRANDING -->
+<section class="hidden lg:flex flex-col justify-between p-14 xl:p-20">
+
+ <div class="flex items-center gap-3">
+  <div class="w-11 h-11 rounded-xl bg-cyan-400/10 border border-cyan-300/20 flex items-center justify-center">
+   <img src="logo.png" alt="Aurion Transkrip" class="w-8 h-8 object-contain">
+  </div>
+  <div>
+   <h1 class="font-extrabold tracking-[.17em] text-xl">AURION TRANSKRIP</h1>
+   <p class="text-[9px] tracking-[.25em] text-slate-400">MEDIA INTELLIGENCE PLATFORM</p>
+  </div>
+ </div>
+
+ <div class="max-w-lg">
+  <div class="inline-flex items-center gap-2 rounded-full border border-cyan-300/15 bg-cyan-300/5 px-3 py-2 text-xs text-cyan-200 mb-7">
+   <span class="w-1.5 h-1.5 rounded-full bg-cyan-300"></span>
+   START YOUR WORKSPACE
+  </div>
+
+  <h2 class="text-5xl xl:text-6xl font-bold leading-[1.15] tracking-tight">
+   Mulai Riset
+   <span class="block brand">Tanpa Batas.</span>
+  </h2>
+
+  <p class="text-slate-400 leading-7 mt-6 max-w-md text-sm">
+   Satu workspace untuk mengubah video menjadi informasi.
+   Mulai kelola konten, tangkap momen penting, dan susun hasilnya dengan lebih mudah.
+  </p>
+
+  <div class="space-y-5 mt-10">
+   <div class="flex items-center gap-4">
+    <div class="w-10 h-10 rounded-xl glass flex items-center justify-center">
+     <i data-lucide="audio-lines" class="w-5 h-5 text-cyan-300"></i>
+    </div>
+    <div>
+     <p class="text-sm font-semibold">AI Transcription</p>
+     <p class="text-xs text-slate-400 mt-1">Ubah video menjadi teks bertimestamp.</p>
+    </div>
+   </div>
+
+   <div class="flex items-center gap-4">
+    <div class="w-10 h-10 rounded-xl glass flex items-center justify-center">
+     <i data-lucide="scan-frame" class="w-5 h-5 text-blue-300"></i>
+    </div>
+    <div>
+     <p class="text-sm font-semibold">Automatic Screenshot</p>
+     <p class="text-xs text-slate-400 mt-1">Tangkap visual pada setiap kalimat.</p>
+    </div>
+   </div>
+
+   <div class="flex items-center gap-4">
+    <div class="w-10 h-10 rounded-xl glass flex items-center justify-center">
+     <i data-lucide="download" class="w-5 h-5 text-cyan-300"></i>
+    </div>
+    <div>
+     <p class="text-sm font-semibold">Multi-Platform Import</p>
+     <p class="text-xs text-slate-400 mt-1">Impor media dari berbagai sumber.</p>
+    </div>
+   </div>
+  </div>
+ </div>
+
+ <p class="text-xs text-slate-500 tracking-[.2em]">CAPTURE. CONVERT. CREATE.</p>
+</section>
+
+<!-- RIGHT SIGN UP -->
+<section class="flex items-center justify-center p-5 sm:p-10 lg:p-14">
+
+ <div class="w-full max-w-md">
+
+  <!-- MOBILE BRAND -->
+  <div class="flex lg:hidden items-center justify-center gap-3 mb-8">
+   <div class="w-10 h-10 rounded-xl bg-cyan-400/10 border border-cyan-300/20 flex items-center justify-center">
+    <img src="logo.png" alt="Aurion Transkrip" class="w-7 h-7 object-contain">
+   </div>
+   <div>
+    <h1 class="font-extrabold tracking-[.16em] text-lg">AURION TRANSKRIP</h1>
+    <p class="text-[8px] tracking-[.25em] text-slate-400">MEDIA INTELLIGENCE PLATFORM</p>
+   </div>
+  </div>
+
+  <div class="glass rounded-3xl p-7 sm:p-9">
+
+   <div class="mb-7">
+    <p class="text-cyan-300 text-xs font-semibold tracking-[.2em] mb-3">GET STARTED</p>
+    <h2 class="text-3xl font-bold tracking-tight">Create Account</h2>
+    <p class="text-slate-300/80 text-sm mt-2">Buat akun dan mulai gunakan Aurion Transkrip.</p>
+    <p id="planNote" class="hidden mt-3 inline-flex items-center gap-2 rounded-full border border-cyan-300/20 bg-cyan-300/5 px-3 py-1.5 text-xs text-cyan-200"></p>
+   </div>
+
+   <form id="signupForm" class="space-y-4">
+
+    <div>
+     <label class="text-sm text-slate-200 mb-2 block">Username</label>
+     <div class="field rounded-xl flex items-center px-4">
+      <i data-lucide="user" class="w-4 h-4 text-slate-400"></i>
+      <input type="text" id="username" required minlength="3" maxlength="30" autocomplete="username"
+       pattern="[A-Za-z0-9_.\-]{3,30}" title="3-30 karakter: huruf, angka, titik, garis bawah, atau strip"
+       placeholder="Choose a username"
+       class="w-full bg-transparent outline-none px-3 py-3.5 text-sm text-white placeholder:text-slate-500">
+     </div>
+    </div>
+
+    <div>
+     <label class="text-sm text-slate-200 mb-2 block">Email Address</label>
+     <div class="field rounded-xl flex items-center px-4">
+      <i data-lucide="mail" class="w-4 h-4 text-slate-400"></i>
+      <input type="email" id="email" required autocomplete="email" placeholder="name@example.com"
+       class="w-full bg-transparent outline-none px-3 py-3.5 text-sm text-white placeholder:text-slate-500">
+     </div>
+    </div>
+
+    <div>
+     <label class="text-sm text-slate-200 mb-2 block">Password</label>
+     <div class="field rounded-xl flex items-center px-4">
+      <i data-lucide="lock" class="w-4 h-4 text-slate-400"></i>
+      <input type="password" id="password" required minlength="8" autocomplete="new-password"
+       placeholder="Create a password"
+       class="w-full bg-transparent outline-none px-3 py-3.5 text-sm text-white placeholder:text-slate-500">
+      <button type="button" data-toggle="password" class="text-slate-400 hover:text-cyan-300">
+       <i data-lucide="eye" class="w-4 h-4"></i>
+      </button>
+     </div>
+     <p class="text-[11px] text-slate-400 mt-1.5">Minimum 8 characters.</p>
+    </div>
+
+    <div>
+     <label class="text-sm text-slate-200 mb-2 block">Confirm Password</label>
+     <div class="field rounded-xl flex items-center px-4">
+      <i data-lucide="shield-check" class="w-4 h-4 text-slate-400"></i>
+      <input type="password" id="confirmPassword" required minlength="8" autocomplete="new-password"
+       placeholder="Confirm your password"
+       class="w-full bg-transparent outline-none px-3 py-3.5 text-sm text-white placeholder:text-slate-500">
+      <button type="button" data-toggle="confirmPassword" class="text-slate-400 hover:text-cyan-300">
+       <i data-lucide="eye" class="w-4 h-4"></i>
+      </button>
+     </div>
+    </div>
+
+    <label class="flex items-start gap-2.5 text-xs text-slate-300 leading-5 pt-1 cursor-pointer">
+     <input type="checkbox" id="terms" required class="accent-cyan-400 mt-1">
+     <span>
+      I agree to the
+      <span class="text-cyan-300">Terms of Service</span>
+      and
+      <span class="text-cyan-300">Privacy Policy</span>.
+     </span>
+    </label>
+
+    <button type="submit" id="submitBtn" class="btn w-full rounded-xl py-4 font-semibold text-sm flex items-center justify-center gap-2">
+     <span id="submitLabel">Create Account</span>
+     <i data-lucide="arrow-right" class="w-4 h-4"></i>
+    </button>
+
+    <p id="formMessage" role="alert" class="hidden text-xs text-center leading-5 text-rose-300"></p>
+   </form>
+
+   <p class="text-center text-sm text-slate-300 mt-7">
+    Already have an account?
+    <a href="login.html" class="text-cyan-300 font-semibold hover:text-cyan-200">Sign In</a>
+   </p>
+
+  </div>
+
+  <p class="text-center text-xs text-slate-500 mt-5">© 2026 AURION TRANSKRIP. All rights reserved.</p>
+ </div>
+</section>
+</main>
+
+<script>
+function icons(){ if(window.lucide) lucide.createIcons(); }
+icons();
+
+/* FLOATING PARTICLES */
+const container=document.getElementById('particles');
+
+for(let i=0;i<32;i++){
+ const p=document.createElement('span');
+ p.className='particle';
+
+ const size=Math.random()*2.2+.8;
+ const duration=18+Math.random()*27;
+
+ p.style.width=size+'px';
+ p.style.height=size+'px';
+ p.style.left=Math.random()*100+'%';
+ p.style.animationDuration=duration+'s';
+ p.style.animationDelay=(-Math.random()*duration)+'s';
+ p.style.setProperty('--opacity',(Math.random()*.35+.15).toFixed(2));
+ p.style.setProperty('--drift',(Math.random()*100-50)+'px');
+
+ container.appendChild(p);
+}
+
+/* PASSWORD VISIBILITY */
+document.querySelectorAll('[data-toggle]').forEach(button=>{
+ button.addEventListener('click',()=>{
+  const input=document.getElementById(button.dataset.toggle);
+  const show=input.type==='password';
+  input.type=show?'text':'password';
+  button.innerHTML=show
+   ?'<i data-lucide="eye-off" class="w-4 h-4"></i>'
+   :'<i data-lucide="eye" class="w-4 h-4"></i>';
+  icons();
+ });
+});
+
+/* PAKET YANG DIPILIH DARI HALAMAN PRICING */
+const PLAN_NAMES={trial:'Trial',starter:'Starter',pro:'Pro',unlimited:'Unlimited'};
+const params=new URLSearchParams(location.search);
+const planKey=(params.get('plan')||'').toLowerCase();
+const planNote=document.getElementById('planNote');
+if(PLAN_NAMES[planKey]){
+ planNote.textContent='Paket dipilih: '+PLAN_NAMES[planKey];
+ planNote.classList.remove('hidden');
+}
+
+/* DAFTAR KE BACKEND */
+const form=document.getElementById('signupForm');
+const message=document.getElementById('formMessage');
+const btn=document.getElementById('submitBtn');
+const label=document.getElementById('submitLabel');
+
+function showMessage(text,ok){
+ message.textContent=text;
+ message.classList.remove('hidden','text-rose-300','text-cyan-300');
+ message.classList.add(ok?'text-cyan-300':'text-rose-300');
+}
+function setBusy(busy){
+ btn.disabled=busy;
+ btn.classList.toggle('opacity-70',busy);
+ btn.classList.toggle('cursor-wait',busy);
+ label.textContent=busy?'Memproses...':'Create Account';
+}
+
+form.addEventListener('submit',async e=>{
+ e.preventDefault();
+ message.classList.add('hidden');
+
+ const username=document.getElementById('username').value.trim();
+ const email=document.getElementById('email').value.trim();
+ const password=document.getElementById('password').value;
+ const confirm=document.getElementById('confirmPassword').value;
+
+ if(password!==confirm){
+  showMessage('Password dan konfirmasi password tidak cocok.',false);
+  return;
+ }
+
+ setBusy(true);
+ try{
+  const res=await AurionAuth.post('/api/auth/register',{username,email,password});
+  AurionAuth.setToken(res.token,true);
+  showMessage('Akun berhasil dibuat. Mengalihkan...',true);
+  location.href='dashboard.html'+(PLAN_NAMES[planKey]?'?plan='+planKey:'');
+ }catch(err){
+  showMessage(err.message,false);
+  setBusy(false);
+ }
+});
+</script>
+
+</body>
+</html>
