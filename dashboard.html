@@ -389,8 +389,7 @@ body.modal-open{overflow:hidden}
         <div class="pf-av" id="pfAv">–</div>
         <div class="pf-t"><b id="pfName">Memuat…</b><span id="pfRole"></span></div>
       </div>
-      <a class="nav-link" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>Home</span></a>
-      <button type="button" class="nav-link" id="logoutBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg><span>Keluar</span></button>
+      <button type="button" class="nav-link" id="logoutBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg><span>Logout</span></button>
       <p class="sb-copy">© <span class="year"></span> Aurion Transkrip</p>
     </div>
   </aside>
@@ -618,8 +617,8 @@ body.modal-open{overflow:hidden}
       <p class="hint" style="margin:0 0 20px">Ubah role dan tambah token. Token bertambah ke saldo yang ada, 1 token = 1 menit video.</p>
       <form id="tokenForm" novalidate>
         <div class="fld-grp">
-          <label class="fld-l" for="tkEmail">EMAIL PENGGUNA</label>
-          <input class="fld" id="tkEmail" type="email" required autocomplete="off" placeholder="Masukkan email pengguna…">
+          <label class="fld-l" for="tkEmail">EMAIL ATAU USERNAME</label>
+          <input class="fld" id="tkEmail" type="text" required autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="120" placeholder="Masukkan email atau username…">
         </div>
         <div class="fld-grp">
           <label class="fld-l" for="tkRole">GANTI ROLE / PAKET</label>
@@ -1655,7 +1654,7 @@ function tkMsg(text, err) { $('tkMsg').textContent = text || ''; $('tkMsg').clas
 $('tokenForm').addEventListener('submit', async e => {
   e.preventDefault();
   const email = $('tkEmail').value.trim();
-  if (!email || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { tkMsg('Isi email pengguna yang valid.', true); return; }
+  if (!email) { tkMsg('Isi email atau username pengguna.', true); return; }
   const body = {email};
   const role = $('tkRole').value;
   if (role !== '__keep') body.role = role;
@@ -1672,7 +1671,7 @@ $('tokenForm').addEventListener('submit', async e => {
     await api('/admin/update', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)});
     tkMsg('Perubahan untuk ' + email + ' tersimpan.');
     $('tkAmount').value = ''; $('tkRole').value = '__keep';
-    if (USER && email.toLowerCase() === USER.email.toLowerCase()) refreshMe();
+    if (USER && [USER.email, USER.username].some(x => String(x || '').toLowerCase() === email.toLowerCase())) refreshMe();
   } catch (err) {
     if (err.code !== 'AUTH') tkMsg(err.message, true);
   } finally { $('tkSave').disabled = false; }
@@ -1699,6 +1698,11 @@ $('logoutBtn').addEventListener('click', async () => {
     }
   } catch (e) {}
   authLost('');
+});
+
+// Setelah Logout, tombol Back tidak boleh menampilkan dashboard dari cache browser.
+window.addEventListener('pageshow', e => {
+  if (e.persisted && !AurionAuth.getToken()) location.replace('login.html');
 });
 
 (async function boot() {
