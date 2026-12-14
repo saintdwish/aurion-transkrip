@@ -298,15 +298,19 @@
           <form id="loginForm" class="space-y-5">
 
             <div>
-              <label class="text-sm text-slate-300 mb-2 block">Email Address</label>
+              <label class="text-sm text-slate-300 mb-2 block">Email atau Username</label>
               <div class="input-field rounded-xl flex items-center px-4">
-                <i data-lucide="mail" class="w-4 h-4 text-slate-500"></i>
+                <i data-lucide="user" class="w-4 h-4 text-slate-500"></i>
                 <input
                   id="email"
-                  type="email"
+                  type="text"
                   required
-                  autocomplete="email"
-                  placeholder="name@example.com"
+                  autocomplete="username"
+                  autocapitalize="none"
+                  autocorrect="off"
+                  spellcheck="false"
+                  maxlength="120"
+                  placeholder="name@example.com atau username"
                   class="w-full bg-transparent outline-none px-3 py-3.5 text-sm text-white placeholder:text-slate-600"
                 >
               </div>
@@ -450,7 +454,7 @@
       msg.classList.add('hidden');
       const email = document.getElementById('email').value.trim();
       const pass = password.value;
-      if (!email || !pass) { showMessage('Email dan password wajib diisi.', false); return; }
+      if (!email || !pass) { showMessage('Email atau username dan password wajib diisi.', false); return; }
       setBusy(true);
       try {
         const res = await AurionAuth.post('/api/auth/login', { userInput: email, password: pass });
